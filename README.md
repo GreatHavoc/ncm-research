@@ -8,11 +8,9 @@ Current verdict: the released NCM checkpoints produce useful samples in narrow t
 
 ## Demo video
 
-[![NCM live translation demo poster](artifacts/ncm-demo-poster.png)](artifacts/ncm-demo.mp4)
+https://github.com/user-attachments/assets/20da1cb3-0ce4-479b-b340-031cc426eac7
 
 A 30-second walkthrough of the live demo, the 11-level decode, and the measured quality gap. The file is `artifacts/ncm-demo.mp4` (1920x1080, 30 fps, 3.5 MB).
-
-<!-- To embed inline on GitHub: drag artifacts/ncm-demo.mp4 into a GitHub issue or pull request comment, copy the https://github.com/user-attachments/assets/... URL, and paste it on its own line here, replacing the poster link. -->
 
 ## Project files
 
