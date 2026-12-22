@@ -96,7 +96,7 @@ python generate.py --samples 2 --temperature 0.5 --top-k 50 --trajectory
 
 `train.py` downloads the corpus to `data/alice.txt` if it is missing. Training writes:
 
-- Generated locally and not committed: `artifacts/ncm-small.pt`, `artifacts/metrics.json`, and `artifacts/samples.txt`.
+
 
 For a quick check, reduce both step counts:
 
