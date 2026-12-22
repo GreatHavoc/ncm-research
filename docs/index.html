@@ -36,12 +36,20 @@ a { color: #1a5fb4; }
 <h2>What NCM does differently</h2>
 <p>The Next-Concept Modeling paper by Kumbong et al. (9 October 2026) changes the unit of generation (<a href="https://arxiv.org/abs/2610.14162">arXiv:2610.14162</a>; <a href="https://hazyresearch.stanford.edu/blog/2026-10-12-ncm">Hazy Research blog</a>). An autoregressive model predicts one token per forward pass. NCM first trains a residual VQ-VAE tokenizer that maps text to a hierarchy of discrete codes. Each level has more positions than the level before it. A transformer then predicts the whole next level in one pass, conditioned on the cumulative reconstruction of earlier levels.</p>
 <p>The WMT14 translation checkpoint uses 11 levels with 1, 4, 8, 14, 20, 26, 32, 40, 48, 56, and 64 codes. A frozen VQ-VAE decoder turns each intermediate latent into text, so the demo can show a readable sentence at every rung.</p>
+<figure>
+  <img src="https://greathavoc.github.io/ncm-research/images/ncm-index.png" alt="NCM level index" style="max-width:100%;height:auto;">
+  <figcaption>NCM decodes through 11 levels, from 1 code to 64 codes.</figcaption>
+</figure>
 <p>The paper reports 21x lower wall-clock time on LM1B, 10x on OpenWebText, and 31x on XSum at comparable quality on H100 GPUs. Those numbers belong to the paper&#x27;s models and hardware. This project tests the released checkpoints and a small independent training harness, and it uses Stanford&#x27;s MIT-licensed inference code (<a href="https://github.com/HazyResearch/ncm">HazyResearch/ncm</a>).</p>
 <h2>The demo</h2>
 <p><code>demo_server.py</code> serves one page from the Python standard library. The left panel calls <code>nvidia/nemotron-3-ultra-550b-a55b</code> through the NVIDIA NIM API with streaming enabled. The right panel runs the released WMT14 NCM checkpoint locally. A server-sent event stream sends the NCM levels together and the hosted tokens as they arrive.</p>
 <p>Real output from the default sentence at seed 42:</p>
 <ul><li>Level 1, 1 code: &quot;The is is the 10.&quot;</li><li>Level 4, 14 codes: &quot;The amount is EUR 1 million million.&quot;</li><li>Level 8, 40 codes: &quot;The value is EUR 4.9 million.&quot;</li><li>Level 11, 64 codes: &quot;The value is EUR 4.9 million.&quot;</li></ul>
 <p>The coarse levels carry almost no usable wording. By level 8 the number is right, and levels 9 and 10 briefly corrupt it to &quot;EUR 4.. million.&quot; before level 11 recovers it. That wobble shows up in the metrics too.</p>
+<figure>
+  <img src="https://greathavoc.github.io/ncm-research/images/demo-ui.png" alt="Live translation demo" style="max-width:100%;height:auto;">
+  <figcaption>Live demo: local NCM levels and streamed GPT-style output.</figcaption>
+</figure>
 <p>The demo runs locally with:</p>
 <pre><code>python -m pip install -r requirements.txt
 python demo_server.py --port 8765</code></pre>
@@ -50,6 +58,10 @@ python demo_server.py --port 8765</code></pre>
 <h2>The quality gap</h2>
 <p>All translation numbers use the same 500 seeded WMT14 pairs (<a href="https://arxiv.org/abs/1804.08771">SacreBLEU</a>) with COMET <code>Unbabel/wmt22-comet-da</code> (<a href="https://arxiv.org/abs/2009.12061">Rei et al., 2020</a>).</p>
 <ul><li>NCM released checkpoint, 120M local: 25.02 BLEU, 53.22 chrF, 0.753 COMET</li><li>NLLB-200 distilled 600M, 600M: 32.48 BLEU, 58.31 chrF, 0.843 COMET</li><li>NVIDIA NIM pool, 4 models: 34.33 BLEU, 61.20 chrF, 0.866 COMET</li><li>Nemotron 3 Ultra, pinned, 550B hosted: 36.24 BLEU, 62.81 chrF, 0.874 COMET</li></ul>
+<figure>
+  <img src="https://greathavoc.github.io/ncm-research/images/gpt-panel.png" alt="Hosted model panel" style="max-width:100%;height:auto;">
+  <figcaption>Hosted model panel from the live demo.</figcaption>
+</figure>
 <p>NLLB-200 is the 600M distilled baseline from Meta&#x27;s No Language Left Behind release (<a href="https://arxiv.org/abs/2207.04672">Costa-jussà et al., 2022</a>). The NIM pool mixed four models and repaired 38 flagged outputs before scoring. The pinned row uses one model with no fallback.</p>
 <p>Consistency checks point the same way. NCM matched numbers in 85.4% of outputs, named entities in 46.9%, and adjacent duplicated text in 27.4%. NLLB posted 92.7%, 57.9%, and 1.0%. The pinned Nemotron run had 95.8% raw numeric consistency (100% after auditing six flags), 60.0% entity consistency, and 0% pathological duplication after audit.</p>
 <p>A paired bootstrap over 1,000 resamples put the pinned model&#x27;s gain over NLLB at 3.76 BLEU (95% interval 2.38 to 5.06) and 4.50 chrF (3.71 to 5.37). Every resample was positive.</p>
