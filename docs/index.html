@@ -6,6 +6,11 @@
 <title>What happens when a 120M NCM model races a 550B hosted translator</title>
 <meta name="description" content="The local model finished in 1.49 seconds. Across 500 WMT14 pairs, it trailed by 11.2 BLEU.">
 <link rel="canonical" href="https://greathavoc.github.io/ncm-research/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What happens when a 120M NCM model races a 550B hosted translator">
+<meta property="og:description" content="The local model finished in 1.49 seconds. Across 500 WMT14 pairs, it trailed by 11.2 BLEU.">
+<meta property="og:url" content="https://greathavoc.github.io/ncm-research/">
+<meta property="og:image" content="https://greathavoc.github.io/ncm-research/ncm-demo-poster.png">
 <style>
 body { font-family: Georgia, serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #111; }
 h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 0.25rem; }
@@ -20,6 +25,10 @@ a { color: #1a5fb4; }
 <article>
 <h1>What happens when a 120M NCM model races a 550B hosted translator</h1>
 <p class="subtitle">The local model finished in 1.49 seconds. Across 500 WMT14 pairs, it trailed by 11.2 BLEU.</p>
+<figure>
+  <img src="https://greathavoc.github.io/ncm-research/ncm-demo-poster.png" alt="NCM live translation demo" width="1200">
+  <figcaption>30-second demo: local NCM levels, streamed GPT-style output, and the measured quality gap.</figcaption>
+</figure>
 <p>I typed one German sentence into a local demo: &quot;Der Wert beträgt 4,9 Millionen Euro.&quot;</p>
 <p>I clicked Translate. On the right, a 120M NCM generator ran on my laptop GPU and returned &quot;The value is EUR 4.9 million.&quot; in 1.49 seconds. The panel also showed how it got there: eleven levels, starting with one code and the text &quot;The is is the 10.&quot;, ending with 64 codes.</p>
 <p>On the left, a 550B hosted model streamed &quot;The value amounts to 4.9 million euros.&quot; from NVIDIA NIM in 1.84 seconds.</p>
