@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What happens when a 120M NCM model races a 550B hosted translator</title>
-<meta name="description" content="The local model finished in 1.49 seconds. Across 500 WMT14 pairs, it trailed by 11.2 BLEU.">
+<meta name="description" content="An independent reproduction of Next-Concept Modeling on WMT14: a 120M local translator, a 550B hosted model, and the 11 BLEU gap between them.">
 <link rel="canonical" href="https://greathavoc.github.io/ncm-research/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What happens when a 120M NCM model races a 550B hosted translator">
@@ -12,76 +12,331 @@
 <meta property="og:url" content="https://greathavoc.github.io/ncm-research/">
 <meta property="og:image" content="https://greathavoc.github.io/ncm-research/ncm-demo-poster.png">
 <style>
-body { font-family: Georgia, serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #111; }
-h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 0.25rem; }
-.subtitle { font-size: 1.15rem; color: #444; margin-bottom: 2rem; }
-h2 { margin-top: 2rem; }
-code { font-family: Consolas, monospace; font-size: 0.92em; }
-pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
-a { color: #1a5fb4; }
+  :root {
+    color-scheme: dark;
+    --bg: #0b0d0f;
+    --panel: #111417;
+    --line: #1f252b;
+    --text: #e6e9ec;
+    --muted: #8b949e;
+    --dim: #6b747d;
+    --accent: #a8c7a1;
+    --accent-dim: #5d7a58;
+    --warn: #d8a657;
+    --measure: 760px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--text); text-decoration-color: var(--dim); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); }
+  code {
+    font-family: Consolas, "SF Mono", Menlo, monospace;
+    font-size: 0.86em;
+    background: #161b20;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  pre {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  pre code { background: none; border: 0; padding: 0; font-size: 0.85em; }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 13, 15, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap {
+    max-width: 980px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 52px;
+  }
+  .brand { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  nav.top { display: flex; gap: 18px; font-size: 13px; }
+  nav.top a { color: var(--muted); text-decoration: none; }
+  nav.top a:hover { color: var(--text); }
+
+  .hero { padding: 72px 0 8px; }
+  .kicker {
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 18px;
+  }
+  h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    font-weight: 650;
+    margin: 0 0 18px;
+  }
+  .standfirst { font-size: 20px; line-height: 1.5; color: var(--muted); margin: 0 0 22px; max-width: 680px; }
+  .byline { font-size: 13px; color: var(--dim); margin: 0 0 40px; }
+  .byline a { color: var(--dim); }
+  .byline span { margin: 0 8px; }
+
+  figure { margin: 32px 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+  figcaption { font-size: 13px; color: var(--dim); margin-top: 10px; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    margin: 36px 0 8px;
+  }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .stat small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .stat.good b { color: var(--accent); }
+
+  section { padding: 44px 0 4px; border-top: 1px solid var(--line); margin-top: 44px; }
+  section:first-of-type { border-top: 0; }
+  h2 { font-size: 26px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 620; margin: 0 0 16px; }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  li::marker { color: var(--dim); }
+
+  .ladder { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin: 24px 0; }
+  .rung { display: grid; grid-template-columns: 58px 1fr 46px; align-items: center; gap: 12px; font-size: 13px; margin: 7px 0; }
+  .rung .lbl { color: var(--muted); }
+  .rung .bar { height: 8px; background: #1c2329; border-radius: 4px; overflow: hidden; }
+  .rung .bar i { display: block; height: 100%; background: var(--accent-dim); border-radius: 4px; }
+  .rung:last-child .bar i { background: var(--accent); }
+  .rung .n { text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+  .chart { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; margin: 24px 0; }
+  .chart .row { display: grid; grid-template-columns: 200px 1fr 64px; align-items: center; gap: 12px; margin: 12px 0; font-size: 14px; }
+  .chart .name { color: var(--muted); }
+  .chart .track { height: 10px; background: #1c2329; border-radius: 5px; overflow: hidden; }
+  .chart .track i { display: block; height: 100%; background: #3a444d; border-radius: 5px; }
+  .chart .row.best .track i { background: var(--accent); }
+  .chart .row.best .name { color: var(--text); }
+  .chart .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+  .chart .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); margin: 6px 0 0 212px; padding-right: 76px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip { display: inline-block; font-size: 11px; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+  .chip.pass { color: var(--accent); border-color: var(--accent-dim); }
+  .chip.open { color: var(--warn); border-color: #6b5327; }
+
+  blockquote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--accent-dim); color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 28px 0 56px; font-size: 13px; color: var(--dim); }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .chart .row { grid-template-columns: 110px 1fr 52px; font-size: 13px; }
+    .chart .axis { margin-left: 122px; padding-right: 64px; }
+    .rung { grid-template-columns: 48px 1fr 38px; }
+    nav.top { display: none; }
+  }
 </style>
 </head>
 <body>
-<article>
-<h1>What happens when a 120M NCM model races a 550B hosted translator</h1>
-<p class="subtitle">The local model finished in 1.49 seconds. Across 500 WMT14 pairs, it trailed by 11.2 BLEU.</p>
-<figure>
-  <img src="https://greathavoc.github.io/ncm-research/ncm-demo-poster.png" alt="NCM live translation demo" style="max-width:100%;height:auto;">
-  <figcaption>30-second demo: local NCM levels, streamed GPT-style output, and the measured quality gap.</figcaption>
-</figure>
-<p>I typed one German sentence into a local demo: &quot;Der Wert beträgt 4,9 Millionen Euro.&quot;</p>
-<p>I clicked Translate. On the right, a 120M NCM generator ran on my laptop GPU and returned &quot;The value is EUR 4.9 million.&quot; in 1.49 seconds. The panel also showed how it got there: eleven levels, starting with one code and the text &quot;The is is the 10.&quot;, ending with 64 codes.</p>
-<p>On the left, a 550B hosted model streamed &quot;The value amounts to 4.9 million euros.&quot; from NVIDIA NIM in 1.84 seconds.</p>
-<p>That looks like a win for the small model until you check what the words are worth. On 500 WMT14 German-to-English pairs, the same local NCM checkpoint scored 25.02 BLEU, NLLB-200 scored 32.48, and a pinned Nemotron 3 Ultra run scored 36.24.</p>
-<h2>What NCM does differently</h2>
-<p>The Next-Concept Modeling paper by Kumbong et al. (9 October 2026) changes the unit of generation (<a href="https://arxiv.org/abs/2610.14162">arXiv:2610.14162</a>; <a href="https://hazyresearch.stanford.edu/blog/2026-10-12-ncm">Hazy Research blog</a>). An autoregressive model predicts one token per forward pass. NCM first trains a residual VQ-VAE tokenizer that maps text to a hierarchy of discrete codes. Each level has more positions than the level before it. A transformer then predicts the whole next level in one pass, conditioned on the cumulative reconstruction of earlier levels.</p>
-<p>The WMT14 translation checkpoint uses 11 levels with 1, 4, 8, 14, 20, 26, 32, 40, 48, 56, and 64 codes. A frozen VQ-VAE decoder turns each intermediate latent into text, so the demo can show a readable sentence at every rung.</p>
-<figure>
-  <img src="https://greathavoc.github.io/ncm-research/images/ncm-index.png" alt="NCM level index" style="max-width:100%;height:auto;">
-  <figcaption>NCM decodes through 11 levels, from 1 code to 64 codes.</figcaption>
-</figure>
-<p>The paper reports 21x lower wall-clock time on LM1B, 10x on OpenWebText, and 31x on XSum at comparable quality on H100 GPUs. Those numbers belong to the paper&#x27;s models and hardware. This project tests the released checkpoints and a small independent training harness, and it uses Stanford&#x27;s MIT-licensed inference code (<a href="https://github.com/HazyResearch/ncm">HazyResearch/ncm</a>).</p>
-<h2>The demo</h2>
-<p><code>demo_server.py</code> serves one page from the Python standard library. The left panel calls <code>nvidia/nemotron-3-ultra-550b-a55b</code> through the NVIDIA NIM API with streaming enabled. The right panel runs the released WMT14 NCM checkpoint locally. A server-sent event stream sends the NCM levels together and the hosted tokens as they arrive.</p>
-<p>Real output from the default sentence at seed 42:</p>
-<ul><li>Level 1, 1 code: &quot;The is is the 10.&quot;</li><li>Level 4, 14 codes: &quot;The amount is EUR 1 million million.&quot;</li><li>Level 8, 40 codes: &quot;The value is EUR 4.9 million.&quot;</li><li>Level 11, 64 codes: &quot;The value is EUR 4.9 million.&quot;</li></ul>
-<p>The coarse levels carry almost no usable wording. By level 8 the number is right, and levels 9 and 10 briefly corrupt it to &quot;EUR 4.. million.&quot; before level 11 recovers it. That wobble shows up in the metrics too.</p>
-<figure>
-  <img src="https://greathavoc.github.io/ncm-research/images/demo-ui.png" alt="Live translation demo" style="max-width:100%;height:auto;">
-  <figcaption>Live demo: local NCM levels and streamed GPT-style output.</figcaption>
-</figure>
-<p>The demo runs locally with:</p>
-<pre><code>python -m pip install -r requirements.txt
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://github.com/GreatHavoc/ncm-research">NCM Research</a>
+    <nav class="top">
+      <a href="https://github.com/GreatHavoc/ncm-research">Repository</a>
+      <a href="https://arxiv.org/abs/2610.14162">Paper</a>
+      <a href="https://hazyresearch.stanford.edu/blog/2026-10-12-ncm">Hazy blog</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <p class="kicker">Independent reproduction</p>
+    <h1>What happens when a 120M NCM model races a 550B hosted translator</h1>
+    <p class="standfirst">The local model finished in 1.49 seconds. Across 500 WMT14 pairs, it trailed by 11.2 BLEU.</p>
+    <p class="byline">Prakhar Singh <span>·</span> 22 December 2026 <span>·</span> <a href="https://github.com/GreatHavoc/ncm-research">GreatHavoc/ncm-research</a></p>
+  </div>
+
+  <figure>
+    <img src="https://greathavoc.github.io/ncm-research/ncm-demo-poster.png" alt="NCM live translation demo side by side with a hosted GPT-style model" width="1920" height="1080">
+    <figcaption>Frame from the 30-second demo video: local NCM levels on the right, streamed hosted output on the left.</figcaption>
+  </figure>
+
+  <div class="stats">
+    <div class="stat good"><b>1.49 s</b><small>120M NCM, one sentence</small></div>
+    <div class="stat"><b>1.84 s</b><small>550B hosted model</small></div>
+    <div class="stat"><b>11.2</b><small>BLEU gap on 500 pairs</small></div>
+    <div class="stat good"><b>+3.76</b><small>pinned model over NLLB</small></div>
+  </div>
+
+  <p>I typed one German sentence into a local demo: &ldquo;Der Wert betr&auml;gt 4,9 Millionen Euro.&rdquo;</p>
+  <p>I clicked Translate. On the right, a 120M NCM generator ran on my laptop GPU and returned &ldquo;The value is EUR 4.9 million.&rdquo; in 1.49 seconds. The panel also showed how it got there: eleven levels, starting with one code and the text &ldquo;The is is the 10.&rdquo;, ending with 64 codes.</p>
+  <p>On the left, a 550B hosted model streamed &ldquo;The value amounts to 4.9 million euros.&rdquo; from NVIDIA NIM in 1.84 seconds.</p>
+  <p>That looks like a win for the small model until you check what the words are worth. On 500 WMT14 German-to-English pairs, the same local NCM checkpoint scored 25.02 BLEU, NLLB-200 scored 32.48, and a pinned Nemotron 3 Ultra run scored 36.24.</p>
+
+  <section>
+    <h2>What NCM does differently</h2>
+    <p>The Next-Concept Modeling paper by Kumbong et al. (9 October 2026) changes the unit of generation (<a href="https://arxiv.org/abs/2610.14162">arXiv:2610.14162</a>; <a href="https://hazyresearch.stanford.edu/blog/2026-10-12-ncm">Hazy Research blog</a>). An autoregressive model predicts one token per forward pass. NCM first trains a residual VQ-VAE tokenizer that maps text to a hierarchy of discrete codes. Each level has more positions than the level before it. A transformer then predicts the whole next level in one pass, conditioned on the cumulative reconstruction of earlier levels.</p>
+    <p>The WMT14 translation checkpoint uses 11 levels. The ladder below shows the real code count at every rung:</p>
+
+    <div class="ladder" aria-label="NCM levels and code counts">
+      <div class="rung"><span class="lbl">Level 1</span><span class="bar"><i style="width:2%"></i></span><span class="n">1</span></div>
+      <div class="rung"><span class="lbl">Level 2</span><span class="bar"><i style="width:6%"></i></span><span class="n">4</span></div>
+      <div class="rung"><span class="lbl">Level 3</span><span class="bar"><i style="width:13%"></i></span><span class="n">8</span></div>
+      <div class="rung"><span class="lbl">Level 4</span><span class="bar"><i style="width:22%"></i></span><span class="n">14</span></div>
+      <div class="rung"><span class="lbl">Level 5</span><span class="bar"><i style="width:31%"></i></span><span class="n">20</span></div>
+      <div class="rung"><span class="lbl">Level 6</span><span class="bar"><i style="width:41%"></i></span><span class="n">26</span></div>
+      <div class="rung"><span class="lbl">Level 7</span><span class="bar"><i style="width:50%"></i></span><span class="n">32</span></div>
+      <div class="rung"><span class="lbl">Level 8</span><span class="bar"><i style="width:63%"></i></span><span class="n">40</span></div>
+      <div class="rung"><span class="lbl">Level 9</span><span class="bar"><i style="width:75%"></i></span><span class="n">48</span></div>
+      <div class="rung"><span class="lbl">Level 10</span><span class="bar"><i style="width:88%"></i></span><span class="n">56</span></div>
+      <div class="rung"><span class="lbl">Level 11</span><span class="bar"><i style="width:100%"></i></span><span class="n">64</span></div>
+    </div>
+
+    <figure>
+      <img src="https://greathavoc.github.io/ncm-research/images/ncm-index.png" alt="NCM level index from the demo" loading="lazy">
+      <figcaption>The level index as shown in the demo: one forward pass per level, not per token.</figcaption>
+    </figure>
+
+    <p>A frozen VQ-VAE decoder turns each intermediate latent into text, so the demo can show a readable sentence at every rung. The paper reports 21x lower wall-clock time on LM1B, 10x on OpenWebText, and 31x on XSum at comparable quality on H100 GPUs. Those numbers belong to the paper's models and hardware. This project tests the released checkpoints and a small independent training harness, and it uses Stanford's MIT-licensed inference code (<a href="https://github.com/HazyResearch/ncm">HazyResearch/ncm</a>).</p>
+  </section>
+
+  <section>
+    <h2>The demo</h2>
+    <p><code>demo_server.py</code> serves one page from the Python standard library. The left panel calls <code>nvidia/nemotron-3-ultra-550b-a55b</code> through the NVIDIA NIM API with streaming enabled. The right panel runs the released WMT14 NCM checkpoint locally. A server-sent event stream sends the NCM levels together and the hosted tokens as they arrive.</p>
+
+    <figure>
+      <img src="https://greathavoc.github.io/ncm-research/images/demo-ui.png" alt="Live translation demo interface" loading="lazy">
+      <figcaption>Live demo: streamed hosted output on the left, the NCM level ladder on the right.</figcaption>
+    </figure>
+
+    <p>Real output from the default sentence at seed 42:</p>
+    <ul>
+      <li>Level 1, 1 code: &ldquo;The is is the 10.&rdquo;</li>
+      <li>Level 4, 14 codes: &ldquo;The amount is EUR 1 million million.&rdquo;</li>
+      <li>Level 8, 40 codes: &ldquo;The value is EUR 4.9 million.&rdquo;</li>
+      <li>Level 11, 64 codes: &ldquo;The value is EUR 4.9 million.&rdquo;</li>
+    </ul>
+    <p>The coarse levels carry almost no usable wording. By level 8 the number is right, and levels 9 and 10 briefly corrupt it to &ldquo;EUR 4.. million.&rdquo; before level 11 recovers it. That wobble shows up in the metrics too.</p>
+
+    <pre><code>python -m pip install -r requirements.txt
 python demo_server.py --port 8765</code></pre>
-<p>Open <code>http://127.0.0.1:8765</code>. Add <code>?text=...</code> to the URL to run a sentence on load.</p>
-<p>Demo video: paste the unlisted YouTube URL on its own line here. GitHub repository: https://github.com/GreatHavoc/ncm-research</p>
-<h2>The quality gap</h2>
-<p>All translation numbers use the same 500 seeded WMT14 pairs (<a href="https://arxiv.org/abs/1804.08771">SacreBLEU</a>) with COMET <code>Unbabel/wmt22-comet-da</code> (<a href="https://arxiv.org/abs/2009.12061">Rei et al., 2020</a>).</p>
-<ul><li>NCM released checkpoint, 120M local: 25.02 BLEU, 53.22 chrF, 0.753 COMET</li><li>NLLB-200 distilled 600M, 600M: 32.48 BLEU, 58.31 chrF, 0.843 COMET</li><li>NVIDIA NIM pool, 4 models: 34.33 BLEU, 61.20 chrF, 0.866 COMET</li><li>Nemotron 3 Ultra, pinned, 550B hosted: 36.24 BLEU, 62.81 chrF, 0.874 COMET</li></ul>
-<figure>
-  <img src="https://greathavoc.github.io/ncm-research/images/gpt-panel.png" alt="Hosted model panel" style="max-width:100%;height:auto;">
-  <figcaption>Hosted model panel from the live demo.</figcaption>
-</figure>
-<p>NLLB-200 is the 600M distilled baseline from Meta&#x27;s No Language Left Behind release (<a href="https://arxiv.org/abs/2207.04672">Costa-jussà et al., 2022</a>). The NIM pool mixed four models and repaired 38 flagged outputs before scoring. The pinned row uses one model with no fallback.</p>
-<p>Consistency checks point the same way. NCM matched numbers in 85.4% of outputs, named entities in 46.9%, and adjacent duplicated text in 27.4%. NLLB posted 92.7%, 57.9%, and 1.0%. The pinned Nemotron run had 95.8% raw numeric consistency (100% after auditing six flags), 60.0% entity consistency, and 0% pathological duplication after audit.</p>
-<p>A paired bootstrap over 1,000 resamples put the pinned model&#x27;s gain over NLLB at 3.76 BLEU (95% interval 2.38 to 5.06) and 4.50 chrF (3.71 to 5.37). Every resample was positive.</p>
-<p>I also fine-tuned the NCM generator on an RTX 4060 Laptop GPU three times. Run v1 trained 500 steps at <code>1e-5</code> with numeric and entity token weights; it scored 24.47 BLEU and 0.735 COMET. Run v2 trained 150 steps at <code>5e-6</code> with stronger weights and an adjacent-repetition loss; it reached 25.49 BLEU and 53.28 chrF, but COMET fell to 0.744 and duplication rose. Its BLEU gain over the original had a 95% bootstrap interval of -0.28 to 1.23, so the gain was not clear. Run v3 trained 5,000 steps on 5,000 pairs with 500 validation pairs, checked for overlap against all 3,003 WMT14 test pairs. The best validation checkpoint was step 1,500 at 36.41 BLEU against 36.59 for the original, so the selector kept the original checkpoint. None of the three runs beat the released checkpoint on combined results.</p>
-<h2>What &quot;GPT-level&quot; means here</h2>
-<p>Before running hosted models, I wrote acceptance gates in <code>artifacts/gpt-level-acceptance.md</code>: one named model with no fallback, translation thresholds (BLEU 32, chrF 58, COMET 0.850, 95% audited numeric consistency, 58% entity consistency, 1% or lower pathological duplication, zero empty or truncated outputs), MMLU-Pro at 70% or higher, GSM8K at 90% or higher, and a blinded 500-pair human review.</p>
-<p>The pinned <code>nvidia/nemotron-3-ultra-550b-a55b</code> run passed every translation gate and both general benchmarks: 80.5% exact match on 200 stratified MMLU-Pro questions and 96.0% on 100 GSM8K questions, with two empty GSM8K answers counted as incorrect.</p>
-<p>The blinded review gate is still open. The current score file lists the reviewer as &quot;agent&quot;, so an automated pass supplied the ratings, not a named human. Mean adequacy was 4.94 for Nemotron against 4.20 for NLLB, and the severe error rate was 0.4% against 20%. The recorded win rate was 36%, below the 45% gate, because 310 of 500 pairs were ties and the scorer counts ties as non-wins. Among decisive pairs, Nemotron won 180 and NLLB won 8. Until a human completes the review and the gate wording is settled, this project does not claim GPT-level quality.</p>
-<p>The local 120M NCM sits well below that bar. It translates a short sentence in about a second, and the level-by-level view makes the method easy to inspect. It still corrupts numbers and names too often to trust as a translator.</p>
-<h2>Run it</h2>
-<pre><code>python -m pip install -r requirements.txt
+    <p>Open <code>http://127.0.0.1:8765</code>. Add <code>?text=...</code> to the URL to run a sentence on load. The <code>NVIDIA_API_KEY</code> stays in the environment; the page never sees it.</p>
+  </section>
+
+  <section>
+    <h2>The quality gap</h2>
+    <p>All translation numbers use the same 500 seeded WMT14 pairs (<a href="https://arxiv.org/abs/1804.08771">SacreBLEU</a>) with COMET <code>Unbabel/wmt22-comet-da</code> (<a href="https://arxiv.org/abs/2009.12061">Rei et al., 2020</a>).</p>
+
+    <div class="chart" aria-label="BLEU by system">
+      <div class="row"><span class="name">NCM released</span><span class="track"><i style="width:69%"></i></span><span class="val">25.02</span></div>
+      <div class="row"><span class="name">NLLB-200 600M</span><span class="track"><i style="width:90%"></i></span><span class="val">32.48</span></div>
+      <div class="row"><span class="name">NIM pool</span><span class="track"><i style="width:95%"></i></span><span class="val">34.33</span></div>
+      <div class="row best"><span class="name">Nemotron pinned</span><span class="track"><i style="width:100%"></i></span><span class="val">36.24</span></div>
+      <div class="axis"><span>0</span><span>BLEU</span><span>36.24</span></div>
+    </div>
+
+    <table>
+      <thead><tr><th>System</th><th>Size</th><th class="num">BLEU</th><th class="num">chrF</th><th class="num">COMET</th></tr></thead>
+      <tbody>
+        <tr><td>NCM released checkpoint</td><td>120M local</td><td class="num">25.02</td><td class="num">53.22</td><td class="num">0.753</td></tr>
+        <tr><td>NLLB-200 distilled</td><td>600M</td><td class="num">32.48</td><td class="num">58.31</td><td class="num">0.843</td></tr>
+        <tr><td>NVIDIA NIM pool</td><td>4 models</td><td class="num">34.33</td><td class="num">61.20</td><td class="num">0.866</td></tr>
+        <tr><td>Nemotron 3 Ultra, pinned</td><td>550B hosted</td><td class="num">36.24</td><td class="num">62.81</td><td class="num">0.874</td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <img src="https://greathavoc.github.io/ncm-research/images/gpt-panel.png" alt="Hosted model panel from the demo" loading="lazy">
+      <figcaption>The hosted model panel: streamed chunks, final output, and per-request meters.</figcaption>
+    </figure>
+
+    <p>NLLB-200 is the 600M distilled baseline from Meta's No Language Left Behind release (<a href="https://arxiv.org/abs/2207.04672">Costa-juss&agrave; et al., 2022</a>). The NIM pool mixed four models and repaired 38 flagged outputs before scoring. The pinned row uses one model with no fallback.</p>
+    <p>Consistency checks point the same way. NCM matched numbers in 85.4% of outputs, named entities in 46.9%, and adjacent duplicated text in 27.4%. NLLB posted 92.7%, 57.9%, and 1.0%. The pinned Nemotron run had 95.8% raw numeric consistency (100% after auditing six flags), 60.0% entity consistency, and 0% pathological duplication after audit.</p>
+    <p>A paired bootstrap over 1,000 resamples put the pinned model's gain over NLLB at 3.76 BLEU (95% interval 2.38 to 5.06) and 4.50 chrF (3.71 to 5.37). Every resample was positive.</p>
+
+    <h3 style="font-size:18px;margin:28px 0 8px">Three fine-tunes that did not beat the checkpoint</h3>
+    <p>I also fine-tuned the NCM generator on an RTX 4060 Laptop GPU three times:</p>
+    <ul>
+      <li><strong>v1</strong>, 500 steps at <code>1e-5</code> with numeric and entity token weights: 24.47 BLEU, 0.735 COMET.</li>
+      <li><strong>v2</strong>, 150 steps at <code>5e-6</code> with stronger weights and an adjacent-repetition loss: 25.49 BLEU, 53.28 chrF, but COMET fell to 0.744 and duplication rose. Its BLEU gain over the original had a 95% bootstrap interval of -0.28 to 1.23, so the gain was not clear.</li>
+      <li><strong>v3</strong>, 5,000 steps on 5,000 pairs with 500 validation pairs, checked for overlap against all 3,003 WMT14 test pairs: the best validation checkpoint was step 1,500 at 36.41 BLEU against 36.59 for the original, so the selector kept the original checkpoint.</li>
+    </ul>
+    <p>None of the three runs beat the released checkpoint on combined results.</p>
+  </section>
+
+  <section>
+    <h2>What &ldquo;GPT-level&rdquo; means here</h2>
+    <p>Before running hosted models, I wrote acceptance gates in <code>artifacts/gpt-level-acceptance.md</code>. The table shows where the pinned run stands:</p>
+
+    <table>
+      <thead><tr><th>Gate</th><th>Result</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>One named model, no fallback</td><td>Nemotron 3 Ultra, 11 retries, no fallback</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>BLEU 32 or higher</td><td>36.24</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>chrF 58 or higher</td><td>62.81</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>COMET 0.850 or higher</td><td>0.874</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>Audited numeric consistency 95%</td><td>100% (six flags audited)</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>Entity consistency 58%</td><td>60.0%</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>Pathological duplication 1% or lower</td><td>0% after audit</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>Empty or truncated outputs</td><td>0</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>MMLU-Pro 70% or higher</td><td>80.5% on 200 stratified questions</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>GSM8K 90% or higher</td><td>96.0% on 100 questions</td><td><span class="chip pass">PASS</span></td></tr>
+        <tr><td>Blinded 500-pair human review</td><td>Scored by an automated pass, not a named human; 36% recorded win rate because 310 ties count as non-wins</td><td><span class="chip open">OPEN</span></td></tr>
+      </tbody>
+    </table>
+
+    <p>The blinded review gate is still open. Mean adequacy was 4.94 for Nemotron against 4.20 for NLLB, and the severe error rate was 0.4% against 20%. Among decisive pairs, Nemotron won 180 and NLLB won 8. Until a human completes the review and the gate wording is settled, this project does not claim GPT-level quality.</p>
+    <p>The local 120M NCM sits well below that bar. It translates a short sentence in about a second, and the level-by-level view makes the method easy to inspect. It still corrupts numbers and names too often to trust as a translator.</p>
+  </section>
+
+  <section>
+    <h2>Run it</h2>
+    <pre><code>python -m pip install -r requirements.txt
 python demo_server.py --port 8765</code></pre>
-<p>Open <code>http://127.0.0.1:8765</code>. Add <code>?text=...</code> to the URL to run a sentence on load. The 30-second demo video, evaluation scripts, 500-pair results, acceptance gates, and model weights are in the repository: <a href="https://github.com/GreatHavoc/ncm-research">github.com/GreatHavoc/ncm-research</a> and its <a href="https://github.com/GreatHavoc/ncm-research/releases/tag/model-weights">model-weights release</a>.</p>
-<h2>References</h2>
-<p>1. Kumbong, H., Khare, I. S., Mlauzi, I., Woen, A., Ding, C., Buchanan, E. K., Arora, S., Mirhadi, A., Ré, C. Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation. arXiv:2610.14162, 9 October 2026. https://arxiv.org/abs/2610.14162</p>
-<p>2. Stanford Hazy Research. NCM blog post, 12 October 2026. https://hazyresearch.stanford.edu/blog/2026-10-12-ncm</p>
-<p>3. HazyResearch/ncm. Official NCM implementation, MIT license. https://github.com/HazyResearch/ncm</p>
-<p>4. Costa-jussà, M. R., et al. No Language Left Behind: Scaling Human-Centered Machine Translation. arXiv:2207.04672, 2022. https://arxiv.org/abs/2207.04672</p>
-<p>5. Rei, R., Stewart, C., Farinha, A. C., Lavie, A. COMET: A Neural Framework for MT Evaluation. arXiv:2009.12061, 2020. https://arxiv.org/abs/2009.12061</p>
-<p>6. Post, M. A Call for Clarity in Reporting BLEU Scores. arXiv:1804.08771, 2018. https://arxiv.org/abs/1804.08771</p>
-</article>
+    <p>Open <code>http://127.0.0.1:8765</code>. Add <code>?text=...</code> to the URL to run a sentence on load. The 30-second demo video, evaluation scripts, 500-pair results, acceptance gates, and model weights are in the <a href="https://github.com/GreatHavoc/ncm-research">repository</a> and its <a href="https://github.com/GreatHavoc/ncm-research/releases/tag/model-weights">model-weights release</a>.</p>
+  </section>
+
+  <section>
+    <h2>References</h2>
+    <ol>
+      <li>Kumbong, H., Khare, I. S., Mlauzi, I., Woen, A., Ding, C., Buchanan, E. K., Arora, S., Mirhadi, A., R&eacute;, C. Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation. arXiv:2610.14162, 9 October 2026. <a href="https://arxiv.org/abs/2610.14162">arxiv.org/abs/2610.14162</a></li>
+      <li>Stanford Hazy Research. NCM blog post, 12 October 2026. <a href="https://hazyresearch.stanford.edu/blog/2026-10-12-ncm">hazyresearch.stanford.edu/blog/2026-10-12-ncm</a></li>
+      <li>HazyResearch/ncm. Official NCM implementation, MIT license. <a href="https://github.com/HazyResearch/ncm">github.com/HazyResearch/ncm</a></li>
+      <li>Costa-juss&agrave;, M. R., et al. No Language Left Behind: Scaling Human-Centered Machine Translation. arXiv:2207.04672, 2022. <a href="https://arxiv.org/abs/2207.04672">arxiv.org/abs/2207.04672</a></li>
+      <li>Rei, R., Stewart, C., Farinha, A. C., Lavie, A. COMET: A Neural Framework for MT Evaluation. arXiv:2009.12061, 2020. <a href="https://arxiv.org/abs/2009.12061">arxiv.org/abs/2009.12061</a></li>
+      <li>Post, M. A Call for Clarity in Reporting BLEU Scores. arXiv:1804.08771, 2018. <a href="https://arxiv.org/abs/1804.08771">arxiv.org/abs/1804.08771</a></li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/GreatHavoc/ncm-research">Repository</a>
+      <a href="https://github.com/GreatHavoc/ncm-research/releases/tag/model-weights">Model weights</a>
+      <a href="https://github.com/GreatHavoc/ncm-research/issues/1">Demo video</a>
+      <a href="https://arxiv.org/abs/2610.14162">NCM paper</a>
+    </div>
+    <p>Built independently from Stanford's published NCM inference code. Numbers come from the artifacts in the repository.</p>
+  </div>
+</footer>
+
 </body>
 </html>
