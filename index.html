@@ -61,8 +61,7 @@
 
   <h2>Demo video</h2>
   <div class="panel">
-    <video controls preload="metadata" poster="artifacts/ncm-demo-poster.png" src="artifacts/ncm-demo.mp4" style="width:100%;display:block"></video>
-    <p>30 seconds: live demo, 11-level decode, and the measured quality gap. Full notes are in <a href="articles/medium-ncm-translation.md">the article draft</a>.</p>
+    <p>30 seconds: live demo, 11-level decode, and the measured quality gap. The rendered video is hosted as a GitHub attachment in <a href="https://github.com/GreatHavoc/ncm-research/issues/1">issue #1</a>.</p>
   </div>
 
   <h2>Architecture</h2>
@@ -123,9 +122,9 @@
       <thead><tr><th>Check</th><th>Result</th><th>Evidence</th></tr></thead>
       <tbody id="results">
         <tr><td>Unit tests</td><td>43 passing</td><td><code>python -m unittest -v test_ncm.py test_consistency.py test_openrouter.py test_openrouter_general.py test_nim_mmlu_pro.py test_nim_gsm8k.py test_blinded_review.py test_demo_server.py</code></td></tr>
-        <tr><td>Final character reconstruction</td><td>99.974%</td><td><code>artifacts/metrics.json</code></td></tr>
-        <tr><td>Exact sequence reconstruction</td><td>97.852%</td><td><code>artifacts/metrics.json</code></td></tr>
-        <tr><td>Generator code accuracy</td><td>42.07%</td><td><code>artifacts/metrics.json</code></td></tr>
+        <tr><td>Final character reconstruction</td><td>99.974%</td><td>generated locally; not committed</td></tr>
+        <tr><td>Exact sequence reconstruction</td><td>97.852%</td><td>generated locally; not committed</td></tr>
+        <tr><td>Generator code accuracy</td><td>42.07%</td><td>generated locally; not committed</td></tr>
         <tr><td>Free-generation bigram NLL</td><td>3.047</td><td>Validation: 2.331</td></tr>
         <tr><td>Checkpoint reload</td><td>Verified</td><td><code>python generate.py --trajectory</code></td></tr>
         <tr><td>Live translation demo</td><td>Local WMT14 NCM vs hosted Nemotron via NIM, streamed</td><td><code>demo_server.py</code>, <code>demo.html</code></td></tr>

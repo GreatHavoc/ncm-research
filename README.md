@@ -10,7 +10,7 @@ Current verdict: the released NCM checkpoints produce useful samples in narrow t
 
 https://github.com/user-attachments/assets/20da1cb3-0ce4-479b-b340-031cc426eac7
 
-A 30-second walkthrough of the live demo, the 11-level decode, and the measured quality gap. The file is `artifacts/ncm-demo.mp4` (1920x1080, 30 fps, 3.5 MB).
+A 30-second walkthrough of the live demo, the 11-level decode, and the measured quality gap. The video is hosted as a GitHub attachment in issue #1.
 
 ## Project files
 
@@ -29,8 +29,6 @@ A 30-second walkthrough of the live demo, the 11-level decode, and the measured 
 - `score_blinded_review.py`: scores completed blinded translation ratings against the separate key.
 - `demo_server.py` and `demo.html`: live translation demo comparing the local WMT14 NCM checkpoint with a hosted GPT-style model streamed from NVIDIA NIM.
 - `wmt_report.py`: combined comparison report.
-- `feature-video/`: HyperFrames source for the 30-second demo video.
-- `articles/medium-ncm-translation.md`: Medium article draft with sources.
 - `vendor/ncm`: Stanford's official MIT-licensed inference code, with the documented prefix-replay extension.
 - `artifacts/`: checkpoints, generated text, metrics, and quality reviews.
 - `index.html`: architecture diagram and project status.
@@ -98,9 +96,7 @@ python generate.py --samples 2 --temperature 0.5 --top-k 50 --trajectory
 
 `train.py` downloads the corpus to `data/alice.txt` if it is missing. Training writes:
 
-- `artifacts/ncm-small.pt`: tokenizer, generator, vocabulary, and configuration.
-- `artifacts/metrics.json`: validation metrics and generated samples.
-- `artifacts/samples.txt`: final samples and their level-by-level decodings.
+- Generated locally and not committed: `artifacts/ncm-small.pt`, `artifacts/metrics.json`, and `artifacts/samples.txt`.
 
 For a quick check, reduce both step counts:
 
@@ -125,7 +121,7 @@ Open `http://127.0.0.1:8765`. The server reads `NVIDIA_API_KEY` from the environ
 
 ## Measured results
 
-The checkpoint was reloaded and evaluated after training. Full values are in `artifacts/metrics.json`.
+The checkpoint was reloaded and evaluated after training. Full values were generated locally and are not committed.
 
 | Measure | Result |
 | --- | --- |
