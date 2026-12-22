@@ -1,0 +1,12 @@
+{
+  "train_source_matches_test": 0,
+  "train_reference_matches_test": 0,
+  "validation_source_matches_test": 0,
+  "validation_reference_matches_test": 0,
+  "train_validation_source_matches": 0,
+  "train_validation_reference_matches": 0,
+  "train_duplicate_sources": 0,
+  "train_duplicate_references": 0,
+  "validation_duplicate_sources": 0,
+  "validation_duplicate_references": 0
+}

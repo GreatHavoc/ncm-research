@@ -1,0 +1,194 @@
+{
+  "samples": [
+    {
+      "dataset_index": 6,
+      "source": "Die gestern offiziell in Betrieb genommene Anlage sei wichtig für den Kreuzungsbereich Sulzbachweg/Kirchstraße.",
+      "reference": "The system, which officially became operational yesterday, is of importance to the Sulzbachweg/Kirchstrasse junction."
+    },
+    {
+      "dataset_index": 29,
+      "source": "Der Theatermacher verbindet etwa Elemente aus dem autobiografisch geprägten Roman \"Der Leibeigene\" (1987) mit Prosaminiaturen aus \"Leichnam, seine Familie belauernd\" (2003).",
+      "reference": "The theatre producer has thus combined elements from the autobiographically inspired novel \"Der Leibeigene\" (1987) [The Bondsman] featuring prose miniatures from \"Leichnam, seine Familie belauernd\" (2003) [Corpse, stalking his family]."
+    },
+    {
+      "dataset_index": 207,
+      "source": "Am 21. Juni zusammen mit der Sonnwendfeier des Schwarzwaldvereins, am 12. Juli in der Arena mit Feuerwerk und am 13. Dezember als erstes Konzert der Stadtmusik in der neuen Festhalle.",
+      "reference": "On 21 June, in conjunction with the Schwarzwaldverein [Black Forest Association] Mid-Summer Festival, on 12 July in the Arena, accompanied by fireworks, and on 13 December as the first concert put on by the Stadtmusik (Town Musical Society) in the new Festival Hall."
+    },
+    {
+      "dataset_index": 208,
+      "source": "Diese wird im Jubiläumsjahr fertig und eingeweiht, der offizielle Termin ist am letzten Septemberwochenende, am 27. und 28. September.",
+      "reference": "This venue will be completed and inaugurated in the anniversary year, with the official date set for the last weekend in September, on 27 and 28 September."
+    },
+    {
+      "dataset_index": 237,
+      "source": "Ungeachtet dessen wurde dem Umbau des Bahnübergangs mehrheitlich zugestimmt mit der Maßgabe, dass die erforderliche Stützmauer so gebaut wird, dass die Stadt die anschließende Straße Richtung \"Bahnhofstraße\" gegebenenfalls für Begegnungsverkehr auf rund 5,5 Meter ausbauen könne.",
+      "reference": "Nevertheless, the reconstruction of the railway crossing was consented to by a majority, on the provision that the required supporting wall be built in such a way that the town could, if required, extend the connecting road in the \"Bahnhofstraße\" direction to around 5.5 metres to accommodate oncoming traffic."
+    },
+    {
+      "dataset_index": 248,
+      "source": "Esa entscheidet über große Weltraummissionen: Missionen für Milliarden",
+      "reference": "ESA makes decision on major space missions: Missions costing billions"
+    },
+    {
+      "dataset_index": 401,
+      "source": "Den ganzen Hintergrundbericht dazu finden Sie im Allgäuer Anzeigeblatt vom 31.10.2013 (Seite 33).",
+      "reference": "The complete background report on this can be found in the \"Allgäuer Anzeigeblatt\" newspaper dated 31/10/2013 (page 33)."
+    },
+    {
+      "dataset_index": 424,
+      "source": "„Das langsame Voranschreiten der Flugtest – auch wenn sie offensichtlich Bombardiers interner Planung entsprechen – bestärkt unsere Ansicht, dass sich die Inbetriebnahme auf das erste Quartal 2015 verschiebt“, sagte Doerksen.",
+      "reference": "\"This slow pace of flight testing - although in line with Bombardier's internal schedule apparently - reinforces our view that entry-into-service will be pushed to Q1/15,\" said Doerksen."
+    },
+    {
+      "dataset_index": 447,
+      "source": "Ein Reisender erzählte dem Sender CNN, viele Menschen hätten in Panik Schutz gesucht.",
+      "reference": "One traveller told the broadcaster CNN about how many people had sought protection in panic."
+    },
+    {
+      "dataset_index": 511,
+      "source": "Am Samstag, 26. Oktober, wird diese außergewöhnliche Messe ab 19 während der Abendmesse in der St. Martinuskirche Dunningen und am Sonntag, 27. Oktober, ab 10.15 Uhr beim Gottesdienst in der St. Johannes Baptistkirche in Lackendorf zu hören sein.",
+      "reference": "On Saturday 26 October, this exceptional mass will be heard from 7.00 p.m. during the evening mass in the St. Marinuskirche Dunningen and on Sunday 27 October, from 10.15, at the service in the St. Johannes Baptistkirche in Lackendorf."
+    },
+    {
+      "dataset_index": 634,
+      "source": "Nass wurde deshalb auch der FC-Vorsitzende Albrecht Schlenker, der von der Erfüllung eines Traums sprach.",
+      "reference": "Thus, FC Chairman Albrecht Schlenker, who spoke of the fulfilment of a dream, also got fairly wet."
+    },
+    {
+      "dataset_index": 644,
+      "source": "Konkrete Planungen wurden vor zwei Jahren aufgenommen, als der FC die Schabelstube in Erbpacht übernahm, eine Kostenbeteiligung von 100 000 Euro für den Bau des Platzes zusagte und das Land Fördermittel von 104 000 Euro billigte.",
+      "reference": "Specific plans were drawn up two years ago, when the FC inherited the Schabelstube in leasehold, promised a contribution of EUR 100,000 for the construction of the pitch and the state approved a subsidy of EUR 104,000."
+    },
+    {
+      "dataset_index": 666,
+      "source": "Nach Angaben der Polizei war eine 41-Jährige aus Müsch gegen 21.15 Uhr mit ihrem Wagen auf dem Kempener Außenring in Richtung Grefrath unterwegs.",
+      "reference": "According to information from the police, a 41-year-old from Müsch was travelling in his car on the Kempener bypass in the direction of Grefrath, at around 9.15 p.m.."
+    },
+    {
+      "dataset_index": 942,
+      "source": "Zudem führt die Kindertrachtentanzgruppe aus Gutach um 11.30 Uhr traditionelle Tänze vor.",
+      "reference": "The traditional children's dance group from Gutach will also be performing at 11:30 a.m."
+    },
+    {
+      "dataset_index": 1010,
+      "source": "Zuhälter muss ins Gefängnis",
+      "reference": "Pimp must go to prison"
+    },
+    {
+      "dataset_index": 1016,
+      "source": "Durch Konfiszierung von Handys und SIM-Karten unterband er Kontakte der Frauen zur Außenwelt.",
+      "reference": "He prevented the women from making contact with the outside world by confiscating their mobile phones and SIM cards."
+    },
+    {
+      "dataset_index": 1043,
+      "source": "Die Stadt legte Berufung gegen ihre Einschätzung und die angeordneten Abhilfemaßnahmen ein, einschließlich der Entscheidung, eine Überwachungsstelle einzurichten, die die Polizei bei der Änderung ihrer Richtlinie und des entsprechenden Schulungsprogramms unterstützen solle.",
+      "reference": "The city appealed her findings and her remedial orders, including a decision to assign a monitor to help the police department changes its policy and training program associated with it."
+    },
+    {
+      "dataset_index": 1081,
+      "source": "Staatsanwalt Andrew Edis QC erklärte dem Gericht im Old Bailey, News of the World habe im Mai 2005 ein falsches Gerücht dahingehend gehört, dass Clarke ein Verhältnis mit seiner „attraktiven Sonderberaterin“ Hannah Pawlby hätte.",
+      "reference": "Prosecutor Andrew Edis QC told the Old Bailey that the News of the World heard a false rumour in May 2005 that Clarke was seeing his \"attractive special adviser,\" Hannah Pawlby."
+    },
+    {
+      "dataset_index": 1115,
+      "source": "Zugrunde gelegt ist der Planung der Schutz vor einem laut Deutschen Wetterdienst statistisch alle 100 Jahre zu erwartenden Hochwasser.",
+      "reference": "The basis for the plans is the need for protection against expected floods, which statistically occurs every 100 years, according to the German Weather Service."
+    },
+    {
+      "dataset_index": 1513,
+      "source": "In Firmen haben häufig Administratoren die Möglichkeit, elektronische Post mitzulesen.",
+      "reference": "Within companies, administrators are often able to read electronic mail that is sent."
+    },
+    {
+      "dataset_index": 1566,
+      "source": "Dafür feiert der A-Jugendliche Joost Windßuß, der mit Doppelspielrecht beim A-Jugend-Bundesligisten HC Bremen aktiv ist, sein Saisondebüt.",
+      "reference": "Thus, A-Youth player Joost Windßuß, who plays an active part for A-Youth League team HC Bremen, will be celebrating his season début."
+    },
+    {
+      "dataset_index": 1620,
+      "source": "Mit Burfien hat die Landeskirche erstmals einen Pastor auf einer vollen Stelle beauftragt, junge Leute für das Theologiestudium zu begeistern.",
+      "reference": "With Burfien, the regional church has for first time commissioned a minister to work full time, endeavouring to inspire young people to study theology."
+    },
+    {
+      "dataset_index": 1649,
+      "source": "Scott Alderson, 25, und seine Freundin Becky Hall, 20, denen der Hund gehört, kamen zum Steinbruch Flappit in Denholme, West Yorkshire, um Ruby wieder in Empfang zu nehmen und sich bei den Feuerwehrleuten des West Yorkshire Fire and Rescue Service zu bedanken.",
+      "reference": "Her owners Scott Alderson, 25, and his girlfriend Becky Hall, 20, were at Flappit Quarry in Denholme, West Yorkshire, to be reunited with Ruby and have thanked West Yorkshire Fire and Rescue Service."
+    },
+    {
+      "dataset_index": 1786,
+      "source": "Zwischen den frühen 1970ern, als die Boeing 747 die moderne Langstreckenreise definierte, und dem Ende des Jahrhunderts hat das Gewicht des männlichen Durchschnittsamerikaners zwischen 40 und 49 Jahren um zehn Prozent zugenommen, so die Daten des US-Gesundheitsministeriums.",
+      "reference": "Between the early 1970s, when the Boeing 747 jumbo defined modern long-haul travel, and the turn of the century, the weight of the average American 40- to 49-year-old male increased by 10 per cent, according to U.S. Health Department Data."
+    },
+    {
+      "dataset_index": 1787,
+      "source": "Der Taillenumfang des männlichen Durchschnittsamerikaners im 21. Jahrhundert beträgt laut US-amerikanischen Gesundheitsstatistiken 100,8 cm.",
+      "reference": "The waist of the average 21st-century American male is 39.7 inches, according to U.S. health statistics."
+    },
+    {
+      "dataset_index": 1849,
+      "source": "Die Regierung denkt im Rahmen erweiterter Maßnahmen über einen „Echtheitstest“ für ausländische Arbeitnehmer mit 457-Visum nach.",
+      "reference": "A \"genuineness\" test for foreign workers on 457 visas is being considered by the government as it contemplates expanding a crackdown."
+    },
+    {
+      "dataset_index": 1988,
+      "source": "1. November, den die in Den Haag ansässige Organisation Damaskus gesetzt hatte, um alle Einrichtungen zur Herstellung von Chemiewaffen zu zerstören oder „inoperabel“ zu machen, einschließlich aller Maschinen für das Mischen von Chemikalien zu Giftgas und das Befüllen von Munition.",
+      "reference": "1 deadline set by The Hague-based organization for Damascus to destroy or \"render inoperable\" all chemical weapon production facilities and machinery for mixing chemicals into poison gas and filling munitions."
+    },
+    {
+      "dataset_index": 2105,
+      "source": "Diese Erkenntnis, die sich bei Unternehmen aller Größen und führenden Konzernen findet, zeigt, dass die Wirtschaft auf eine „sinnvolle Veränderung“ drängt, die das Heft des Handelns wieder nach Großbritannien bringt.",
+      "reference": "This finding, which was reflected across the sizes and major business groups, shows that business is pushing for a \"meaningful change\" that brings powers back to the UK."
+    },
+    {
+      "dataset_index": 2166,
+      "source": "Auf die Frage, ob er gerne in das Amt des Premierministers zurückkehren würde, wurde Blair vom Evening Standard aus London mit den Worten zitiert: „Ja, sicher, aber es ist unwahrscheinlich, dass das passiert, also ...“",
+      "reference": "Asked if he would return to the post of prime minister, Mr Blair was quoted by London's Evening Standard as saying: \"Yes, sure, but it's not likely to happen is it, so...\""
+    },
+    {
+      "dataset_index": 2196,
+      "source": "„Das Redaktionsmanagement des Neuen Express war ungeordnet“, gab die Regulierungsbehörde in einer Erklärung bekannt.",
+      "reference": "\"New Express's editorial management was disordered,\" the regulator said in a statement."
+    },
+    {
+      "dataset_index": 2333,
+      "source": "Cook sagte: „Nach den Erhöhungen bei der Stempelsteuer auf hochpreisige Wohnungen und der Einführung der damit verbundenen Gesetzgebung gegen ein Umgehen kann man schwerlich behaupten, hochwertige Immobilien seien zu niedrig besteuert, ungeachtet der Auswirkungen des veralteten Gemeindesteuersystems.“",
+      "reference": "Mr Cook said: \"Following increases in stamp duty of high value homes and the introduction of associated anti-avoidance legislation, it is very difficult to argue that high value property is under-taxed irrespective of the effect of the out-dated council tax system.\""
+    },
+    {
+      "dataset_index": 2410,
+      "source": "Es heißt „The Audacity to Win“ (Mut zu gewinnen) und schildert die Memoiren Barack Obamas zur Präsidentschaftswahl 2008.",
+      "reference": "It's called \"The Audacity to Win,\" and it's a memoir of Barack Obama's 2008 presidential campaign."
+    },
+    {
+      "dataset_index": 2483,
+      "source": "Die Nachricht kam am selben Tag heraus, als Credit Suisse bekannt gab, sie habe diese Woche einem Händler ihres London Exchange Traded Funds-Büros gekündigt, nachdem er Ende letzten Jahres einen Verlust von knapp sechs Millionen Dollar verursacht hatte.",
+      "reference": "The news came on the same day as Credit Suisse announced it had dismissed a trader at its London exchange traded funds desk this week after he had caused a nearly $6m loss late last year."
+    },
+    {
+      "dataset_index": 2750,
+      "source": "Das teilt Ulrich Knobel vom veranstaltenden Sportverein Illmensee mit.",
+      "reference": "This was announced by Ulrich Knobel of the organising Illmensee Sports Club."
+    },
+    {
+      "dataset_index": 2751,
+      "source": "Unter den Teilnehmern waren, insbesondere auf der Kurzdistanz über 15 Kilometer und 300 Höhenmeter, auch zahlreiche Jedermannsradler, die ihr Hobby einmal in Wettkampfatmosphäre ausüben wollten.",
+      "reference": "Among the participants there were also numerous amateur cyclists who wanted the chance to practice their hobby in a competitive environment, in particular over the short distance of 15 kilometres with a 300 metre climb."
+    },
+    {
+      "dataset_index": 2786,
+      "source": "Wir hätten ihn aus Kamerun herausgebracht, wenn wir das Geld gehabt hätten.",
+      "reference": "We would have taken him out of Cameroon if we had the money."
+    },
+    {
+      "dataset_index": 2863,
+      "source": "Treffpunkt für seine Führungen ist das Service-Center von Köln-Tourismus direkt am Dom.",
+      "reference": "The meeting point for his tours is the Cologne Tourism Service Centre, right at the cathedral."
+    },
+    {
+      "dataset_index": 2996,
+      "source": "Sie ist die Tochter von Peter Tunks, einem ehemaligen Spieler der australischen Rubgy-Liga, der sich an das Außenministerium in Canberra mit der Bitte um Hilfe für seine Tochter gewandt hat.",
+      "reference": "She is the daughter of former Australian league player Peter Tunks, who has appealed to the Department of Foreign Affairs in Canberra to assist his daughter."
+    }
+  ]
+}

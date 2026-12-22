@@ -1,0 +1,31 @@
+{
+  "sample_count": 500,
+  "mean_adequacy": {
+    "nim": 4.944,
+    "nllb": 4.198
+  },
+  "severe_error_rate": {
+    "nim": 0.004,
+    "nllb": 0.2
+  },
+  "preference_counts": {
+    "nim_win": 180,
+    "nllb_win": 8,
+    "tie": 310,
+    "both_bad": 2
+  },
+  "nim_win_rate": 0.36,
+  "nim_minus_nllb_mean_adequacy": 0.7459999999999996,
+  "bootstrap_95_interval_for_mean_difference": [
+    0.64,
+    0.848
+  ],
+  "gates": {
+    "mean_adequacy_at_least_4": true,
+    "severe_error_rate_at_most_5_percent": true,
+    "mean_difference_at_least_minus_0_2": true,
+    "nim_win_rate_at_least_45_percent": false
+  },
+  "passed": false,
+  "reviewer": "agent"
+}

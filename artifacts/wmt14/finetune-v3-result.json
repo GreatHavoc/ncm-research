@@ -1,0 +1,68 @@
+{
+  "status": "completed",
+  "steps": 5000,
+  "seconds": 4275.488276699907,
+  "best_step": 0,
+  "selected_checkpoint": "original NCM",
+  "validation_baseline": {
+    "task": "WMT14 training-shard validation",
+    "device": "cuda",
+    "seed": 42,
+    "sample_count": 500,
+    "batch_size": 16,
+    "generation_seconds": 8.961052499944344,
+    "bleu": 36.589141360512826,
+    "chrf": 62.16423548503155
+  },
+  "best_finetuned_validation": {
+    "step": 1500,
+    "task": "WMT14 training-shard validation",
+    "device": "cuda",
+    "seed": 42,
+    "sample_count": 500,
+    "batch_size": 16,
+    "generation_seconds": 8.762118499958888,
+    "bleu": 36.410524150383544,
+    "chrf": 61.977760259626
+  },
+  "final_validation": {
+    "step": 5000,
+    "task": "WMT14 training-shard validation",
+    "device": "cuda",
+    "seed": 42,
+    "sample_count": 500,
+    "batch_size": 16,
+    "generation_seconds": 8.811219200026244,
+    "bleu": 35.623816638030114,
+    "chrf": 61.586311431061446
+  },
+  "first_500_mean_loss": 1.2174294817447662,
+  "last_500_mean_loss": 1.037524381697178,
+  "peak_gpu_gb": 3.101190656,
+  "generator_sha256": {
+    "original": "ae580cbbb400a27b30c616634745d4c9cfa8b66806f936c6c26041e5b9640d4f",
+    "v3_selected": "ae580cbbb400a27b30c616634745d4c9cfa8b66806f936c6c26041e5b9640d4f"
+  },
+  "tokenizer_sha256": {
+    "original": "74f04176a3cd985e4142761bd7464ea6edb44dc0025c40302b5e45ea0d865702",
+    "v3_selected": "74f04176a3cd985e4142761bd7464ea6edb44dc0025c40302b5e45ea0d865702"
+  },
+  "gpu_reload": {
+    "hypothesis_match": true,
+    "bleu_match": true,
+    "chrf_match": true
+  },
+  "unit_tests_passed": 22,
+  "split_overlap_check": {
+    "train_source_matches_test": 0,
+    "train_reference_matches_test": 0,
+    "validation_source_matches_test": 0,
+    "validation_reference_matches_test": 0,
+    "train_validation_source_matches": 0,
+    "train_validation_reference_matches": 0,
+    "train_duplicate_sources": 0,
+    "train_duplicate_references": 0,
+    "validation_duplicate_sources": 0,
+    "validation_duplicate_references": 0
+  }
+}

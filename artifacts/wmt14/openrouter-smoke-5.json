@@ -1,0 +1,380 @@
+{
+  "model": "openrouter/free",
+  "sample_count": 5,
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "reasoning_effort": "low",
+    "max_attempts": 3
+  },
+  "seconds": 22.36772029986605,
+  "bleu": 45.521398084044726,
+  "chrf": 70.70755036211389,
+  "numeric_consistency": 1.0,
+  "numeric_sentences": 2,
+  "adjacent_duplication_rate": 0.0,
+  "retried_samples": 1,
+  "prompt_tokens": 534,
+  "completion_tokens": 1735,
+  "cost": 0.0,
+  "pricing": {
+    "prompt": "0",
+    "completion": "0"
+  },
+  "samples": [
+    {
+      "dataset_index": 102,
+      "source": "„Es gibt keinen Grund für eine Operation, wenn ein Aspirin auch ausreicht“, erläutert Randy Rentschler, der Leiter für Gesetzgebung und öffentliche Angelegenheiten der Kommission.",
+      "reference": "\"There is no need for radical surgery when all you need to do is take an aspirin,\" said Randy Rentschler, the commission's director of legislation and public affairs.",
+      "hypothesis": "\"There is no reason for an operation if an aspirin also suffices,\" explains Randy Rentschler, the head of legislation and public affairs of the commission.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 144,
+          "hypothesis": "\"There is no reason for an operation if an aspirin also suffices,\" explains Randy Rentschler, the head of legislation and public affairs of the commission.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 84,
+            "completion_tokens": 412,
+            "total_tokens": 496,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 377,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost": 0.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 84,
+        "completion_tokens": 412,
+        "total_tokens": 496,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 377,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 456,
+      "source": "Auf Fernsehbildern war zu sehen, wie zahlreiche Kranken- und Polizeiwagen vor einem Terminal vorfuhren.",
+      "reference": "Television footage revealed how numerous ambulances and police cars arrived at a terminal.",
+      "hypothesis": "Television footage showed numerous ambulances and police cars pulling up in front of a terminal.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 498,
+          "hypothesis": "Television footage showed numerous ambulances and police cars pulling up in front of a terminal.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 66,
+            "completion_tokens": 327,
+            "total_tokens": 393,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 306,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost": 0.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 66,
+        "completion_tokens": 327,
+        "total_tokens": 393,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 306,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1003,
+      "source": "Mit Macheten und Messern bewaffnet erstachen sie am Dienstag den 11-Jährigen und warfen den Leichnam in einen Brunnen, berichtete die Zeitung \"El País\" am Donnerstag.",
+      "reference": "On Tuesday, armed with machetes and knives, they stabbed the 11-year-old to death and threw the body into a well, reported the \"El País\" newspaper on Thursday.",
+      "hypothesis": "Armed with machetes and knives, they stabbed the 11-year-old to death on Tuesday and threw the body into a well, the newspaper \"El País\" reported on Thursday.",
+      "selected_attempt": 2,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 1045,
+          "hypothesis": "",
+          "issues": [
+            "empty output",
+            "numeric mismatch"
+          ],
+          "usage": {
+            "prompt_tokens": 90,
+            "completion_tokens": 512,
+            "total_tokens": 602,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 512,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "seed": 1046,
+          "hypothesis": "Armed with machetes and knives, they stabbed the 11-year-old to death on Tuesday and threw the body into a well, the newspaper \"El País\" reported on Thursday.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 178,
+            "completion_tokens": 186,
+            "total_tokens": 364,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 147,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost": 0.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 178,
+        "completion_tokens": 186,
+        "total_tokens": 364,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 147,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1126,
+      "source": "Im Anschluss an die Präsentation des Hochwasserschutzkonzepts nutzten die Teilnehmer die Gelegenheit, ihre Anliegen einzubringen.",
+      "reference": "In conjunction with the presentation of the flood protection concept, the participants made use of the opportunity to submit their concerns.",
+      "hypothesis": "Following the presentation of the flood protection concept, the participants seized the opportunity to voice their concerns.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 1168,
+          "hypothesis": "Following the presentation of the flood protection concept, the participants seized the opportunity to voice their concerns.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 72,
+            "completion_tokens": 414,
+            "total_tokens": 486,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 393,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost": 0.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 72,
+        "completion_tokens": 414,
+        "total_tokens": 486,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 393,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2619,
+      "source": "„Heute hat das ägyptische Volk das Fundament für ein neues Leben gelegt – absolute Freiheit, eine echte Demokratie und Stabilität“, sagte der 60-jährige Mursi, ein in den USA ausgebildeter Ingenieur und Mitglied der Muslimbruderschaft, einer fundamentalistischen Gruppe, die seit ihrer Gründung vor 84 Jahren meist als verbotene Organisation von der jeweiligen Regierung scharf ins Visier genommen worden war.",
+      "reference": "\"Today, the Egyptian people laid the foundation of a new life - absolute freedom, a genuine democracy and stability,\" said Morsi, a 60-year-old US-trained engineer from the Muslim Brotherhood, a fundamentalist group that has spent most of the 84 years since its inception as an outlawed organisation harshly targeted by successive governments.",
+      "hypothesis": "\"Today the Egyptian people laid the foundation for a new life – absolute freedom, a genuine democracy, and stability,\" said the 60-year-old Mursi, a US-trained engineer and member of the Muslim Brotherhood, a fundamentalist group that since its founding 84 years ago has mostly been targeted as a banned organization by the respective government.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 2661,
+          "hypothesis": "\"Today the Egyptian people laid the foundation for a new life – absolute freedom, a genuine democracy, and stability,\" said the 60-year-old Mursi, a US-trained engineer and member of the Muslim Brotherhood, a fundamentalist group that since its founding 84 years ago has mostly been targeted as a banned organization by the respective government.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 134,
+            "completion_tokens": 396,
+            "total_tokens": 530,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 322,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost": 0.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 396,
+        "total_tokens": 530,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 322,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "cost": 0.0
+    }
+  ]
+}

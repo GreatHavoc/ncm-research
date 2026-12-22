@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blinded WMT14 translation review</title>
+  <style>
+    :root { color-scheme: dark; --bg: #111315; --panel: #181b1e; --line: #34393e; --text: #e7e9eb; --muted: #a0a7ae; --accent: #8ab4f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, sans-serif; }
+    main { max-width: 1180px; margin: auto; padding: 28px 22px 60px; }
+    header { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+    h1 { font-size: 24px; margin: 0 0 6px; }
+    h2 { font-size: 17px; margin: 22px 0 10px; }
+    p { margin: 7px 0; color: var(--muted); }
+    label { color: var(--muted); font-size: 13px; }
+    input, select, button { font: inherit; }
+    input[type="text"], select { background: #0d0f11; color: var(--text); border: 1px solid var(--line); padding: 8px; border-radius: 3px; }
+    button { background: #202428; color: var(--text); border: 1px solid #4a5158; padding: 9px 14px; border-radius: 3px; cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: #24344a; border-color: #5d7391; }
+    .status { color: var(--accent); white-space: nowrap; }
+    .panel { background: var(--panel); border: 1px solid var(--line); padding: 16px; margin-top: 16px; }
+    .text { white-space: pre-wrap; color: var(--text); margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .output { background: #0d0f11; border: 1px solid var(--line); padding: 14px; min-height: 150px; }
+    .rating { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+    .check { display: flex; gap: 6px; align-items: center; }
+    .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 18px; }
+    progress { width: 100%; height: 10px; margin-top: 14px; }
+    details { margin-top: 14px; }
+    summary { cursor: pointer; }
+    .footer { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } header { display: block; } .status { display: inline-block; margin-top: 8px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Blinded WMT14 translation review</h1>
+      <p>Rate both outputs without seeing system names. A and B are randomized for each pair.</p>
+    </div>
+    <div class="status" id="status">0/500 rated</div>
+  </header>
+
+  <section class="panel" aria-label="Reviewer and progress">
+    <label for="reviewer">Reviewer name or ID</label>
+    <input id="reviewer" type="text" placeholder="Optional" style="width: 240px; margin-left: 8px;">
+    <progress id="progress" max="500" value="0"></progress>
+  </section>
+
+  <details class="panel">
+    <summary>Rating instructions</summary>
+    <p>Adequacy: 1 means unusable or meaning-changing. 3 means understandable with errors. 5 means accurate, fluent, and complete.</p>
+    <p>Mark a severe meaning error when an output changes a key fact, number, entity, negation, or event. Choose A, B, or Tie for your overall preference.</p>
+    <p>Ratings save in this browser. Export the JSON file after all 500 pairs are rated, then return it for scoring.</p>
+  </details>
+
+  <section class="panel">
+    <h2>Source</h2>
+    <div class="text" id="source"></div>
+    <h2>Reference</h2>
+    <div class="text" id="reference"></div>
+  </section>
+
+  <section class="grid" aria-label="Blinded outputs">
+    <div class="output">
+      <h2>Output A</h2>
+      <div class="text" id="outputA"></div>
+      <div class="rating">
+        <label for="adequacyA">Adequacy</label>
+        <select id="adequacyA">
+          <option value="">Choose</option>
+          <option value="1">1 - Unusable</option>
+          <option value="2">2 - Poor</option>
+          <option value="3">3 - Understandable</option>
+          <option value="4">4 - Good</option>
+          <option value="5">5 - Excellent</option>
+        </select>
+        <label class="check"><input id="severeA" type="checkbox"> Severe meaning error</label>
+      </div>
+    </div>
+    <div class="output">
+      <h2>Output B</h2>
+      <div class="text" id="outputB"></div>
+      <div class="rating">
+        <label for="adequacyB">Adequacy</label>
+        <select id="adequacyB">
+          <option value="">Choose</option>
+          <option value="1">1 - Unusable</option>
+          <option value="2">2 - Poor</option>
+          <option value="3">3 - Understandable</option>
+          <option value="4">4 - Good</option>
+          <option value="5">5 - Excellent</option>
+        </select>
+        <label class="check"><input id="severeB" type="checkbox"> Severe meaning error</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Preference</h2>
+    <div class="rating">
+      <label class="check"><input type="radio" name="preference" value="A"> A</label>
+      <label class="check"><input type="radio" name="preference" value="B"> B</label>
+      <label class="check"><input type="radio" name="preference" value="Tie"> Tie</label>
+      <label class="check"><input type="radio" name="preference" value="Both bad"> Both bad</label>
+    </div>
+    <div class="nav">
+      <button id="prev">Previous</button>
+      <span id="pairNumber" class="status"></span>
+      <button id="next" class="primary">Next</button>
+    </div>
+  </section>
+
+  <div class="footer">
+    <button id="export" class="primary">Export labels JSON</button>
+    <button id="reset">Reset local review</button>
+  </div>
+</main>
+
+<script src="blinded-pairs.js"></script>
+<script>
+  const storageKey = "ncm-blinded-wmt14-review-v1";
+  const pairs = window.BLINDED_PAIRS;
+  let labels = {};
+  let current = 0;
+  try { labels = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch (error) { labels = {}; }
+
+  const elements = {
+    reviewer: document.getElementById("reviewer"),
+    status: document.getElementById("status"),
+    progress: document.getElementById("progress"),
+    source: document.getElementById("source"),
+    reference: document.getElementById("reference"),
+    outputA: document.getElementById("outputA"),
+    outputB: document.getElementById("outputB"),
+    adequacyA: document.getElementById("adequacyA"),
+    adequacyB: document.getElementById("adequacyB"),
+    severeA: document.getElementById("severeA"),
+    severeB: document.getElementById("severeB"),
+    pairNumber: document.getElementById("pairNumber"),
+    prev: document.getElementById("prev"),
+    next: document.getElementById("next"),
+    export: document.getElementById("export"),
+    reset: document.getElementById("reset")
+  };
+
+  function preference() {
+    const selected = document.querySelector('input[name="preference"]:checked');
+    return selected ? selected.value : "";
+  }
+
+  function setPreference(value) {
+    document.querySelectorAll('input[name="preference"]').forEach(input => { input.checked = input.value === value; });
+  }
+
+  function saveCurrent() {
+    const adequacyA = Number(elements.adequacyA.value);
+    const adequacyB = Number(elements.adequacyB.value);
+    const choice = preference();
+    if (adequacyA >= 1 && adequacyB >= 1 && choice) {
+      labels[current] = {
+        dataset_index: pairs[current].dataset_index,
+        adequacy_A: adequacyA,
+        adequacy_B: adequacyB,
+        severe_error_A: elements.severeA.checked,
+        severe_error_B: elements.severeB.checked,
+        preference: choice
+      };
+    } else {
+      delete labels[current];
+    }
+    localStorage.setItem(storageKey, JSON.stringify(labels));
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const count = Object.keys(labels).length;
+    elements.status.textContent = `${count}/500 rated`;
+    elements.progress.value = count;
+  }
+
+  function render() {
+    const pair = pairs[current];
+    elements.source.textContent = pair.source;
+    elements.reference.textContent = pair.reference;
+    elements.outputA.textContent = pair.A;
+    elements.outputB.textContent = pair.B;
+    const label = labels[current] || {};
+    elements.adequacyA.value = label.adequacy_A || "";
+    elements.adequacyB.value = label.adequacy_B || "";
+    elements.severeA.checked = Boolean(label.severe_error_A);
+    elements.severeB.checked = Boolean(label.severe_error_B);
+    setPreference(label.preference || "");
+    elements.pairNumber.textContent = `Pair ${current + 1} of ${pairs.length}`;
+    elements.prev.disabled = current === 0;
+    elements.next.textContent = current === pairs.length - 1 ? "Finish" : "Next";
+    updateProgress();
+  }
+
+  elements.prev.addEventListener("click", () => { saveCurrent(); current = Math.max(0, current - 1); render(); });
+  elements.next.addEventListener("click", () => {
+    saveCurrent();
+    if (current < pairs.length - 1) { current += 1; render(); }
+    else if (Object.keys(labels).length === pairs.length) { alert("All pairs are rated. Export the labels JSON file."); }
+    else { alert("Some pairs are still unrated. Use the progress count and review missing pairs before exporting."); }
+  });
+  [elements.adequacyA, elements.adequacyB, elements.severeA, elements.severeB].forEach(element => element.addEventListener("change", saveCurrent));
+  document.querySelectorAll('input[name="preference"]').forEach(input => input.addEventListener("change", saveCurrent));
+  elements.reviewer.addEventListener("input", () => localStorage.setItem(storageKey + "-reviewer", elements.reviewer.value));
+
+  elements.export.addEventListener("click", () => {
+    saveCurrent();
+    const rows = Object.values(labels).sort((a, b) => a.dataset_index - b.dataset_index);
+    if (rows.length !== pairs.length) {
+      alert(`Export requires all ${pairs.length} pairs. ${rows.length} are rated.`);
+      return;
+    }
+    const payload = { reviewer: elements.reviewer.value || "anonymous", exported_at: new Date().toISOString(), labels: rows };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "blinded-review-labels.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+
+  elements.reset.addEventListener("click", () => {
+    if (!confirm("Delete all saved ratings in this browser?")) return;
+    labels = {};
+    current = 0;
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(storageKey + "-reviewer");
+    elements.reviewer.value = "";
+    render();
+  });
+
+  elements.reviewer.value = localStorage.getItem(storageKey + "-reviewer") || "";
+  const firstMissing = pairs.findIndex((pair, index) => !labels[index]);
+  current = firstMissing === -1 ? 0 : firstMissing;
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "sample_count": 500,
+  "empty_outputs": 0,
+  "truncated_outputs": 0,
+  "automated_numeric_mismatches": 4,
+  "audited_numeric_mismatches": [
+    {"dataset_index": 511, "verdict": "false positive", "reason": "19 was translated as 19:00; 10.15 was translated as 10:15."},
+    {"dataset_index": 666, "verdict": "false positive", "reason": "21.15 was translated as 9:15 p.m."},
+    {"dataset_index": 942, "verdict": "false positive", "reason": "11.30 was translated as 11:30 AM."},
+    {"dataset_index": 1787, "verdict": "false positive", "reason": "21st century was not matched as the token 21 by the automated extractor."}
+  ],
+  "audited_numeric_consistency": 1.0,
+  "automated_adjacent_duplication_samples": 2,
+  "audited_adjacent_duplication_samples": [
+    {"dataset_index": 237, "verdict": "false positive", "reason": "The word tokenizer split the decimal 5.5 into adjacent 5 tokens."},
+    {"dataset_index": 248, "verdict": "false positive", "reason": "The repeated word missions is separated by a colon in a headline."}
+  ],
+  "audited_pathological_duplication_rate": 0.0
+}

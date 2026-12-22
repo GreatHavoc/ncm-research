@@ -1,0 +1,33 @@
+{
+  "sample_count": 500,
+  "dataset_order_matches_original": true,
+  "empty_outputs": 0,
+  "truncated_outputs": 0,
+  "repaired_samples": 38,
+  "semantic_repaired_samples": 2,
+  "models_used": [
+    "minimaxai/minimax-m3.1-flash",
+    "mistralai/mistral-large-4-1t-a52b",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "poolside/laguna-xs-2.1"
+  ],
+  "rate_limit_or_unavailable_fallbacks": 296,
+  "unit_tests_passed": 33,
+  "output_sha256": "7215127a1c0a3e76b960454d7594ce67792a2ee8b820e1f2bf0c1515872f2854",
+  "api_keys_found_in_project_files": 0,
+  "status_page_screenshot": "artifacts/ncm-index-2026-11-30.png",
+  "general_instruction_smoke": {
+    "sample_count": 50,
+    "raw_pass_rate": 0.9,
+    "final_pass_rate": 1.0,
+    "checker_corrections": [
+      "explain-01",
+      "factual-04",
+      "translation-01"
+    ],
+    "model_repaired_items": [
+      "summary-02",
+      "summary-03"
+    ]
+  }
+}

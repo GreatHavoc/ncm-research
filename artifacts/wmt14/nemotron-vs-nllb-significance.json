@@ -1,0 +1,22 @@
+{
+  "sample_count": 500,
+  "resamples": 1000,
+  "seed": 42,
+  "comparison": "Pinned Nemotron minus NLLB",
+  "metrics": {
+    "bleu": {
+      "point_delta": 3.755932511052002,
+      "bootstrap_mean": 3.753598842128348,
+      "ci_2_5_percent": 2.383301149417143,
+      "ci_97_5_percent": 5.064451646483953,
+      "probability_positive": 1.0
+    },
+    "chrf": {
+      "point_delta": 4.502440059879653,
+      "bootstrap_mean": 4.510218914108079,
+      "ci_2_5_percent": 3.70529346531972,
+      "ci_97_5_percent": 5.3735172215086635,
+      "probability_positive": 1.0
+    }
+  }
+}

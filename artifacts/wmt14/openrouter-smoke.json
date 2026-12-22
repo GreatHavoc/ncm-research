@@ -1,0 +1,91 @@
+{
+  "model": "openrouter/free",
+  "sample_count": 1,
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "reasoning_effort": "low",
+    "max_attempts": 2
+  },
+  "seconds": 4.012639799853787,
+  "bleu": 30.187233704995236,
+  "chrf": 64.79877494190151,
+  "numeric_consistency": 1.0,
+  "numeric_sentences": 1,
+  "adjacent_duplication_rate": 0.0,
+  "retried_samples": 0,
+  "prompt_tokens": 134,
+  "completion_tokens": 428,
+  "cost": 0.0,
+  "pricing": {
+    "prompt": "0",
+    "completion": "0"
+  },
+  "samples": [
+    {
+      "dataset_index": 2619,
+      "source": "„Heute hat das ägyptische Volk das Fundament für ein neues Leben gelegt – absolute Freiheit, eine echte Demokratie und Stabilität“, sagte der 60-jährige Mursi, ein in den USA ausgebildeter Ingenieur und Mitglied der Muslimbruderschaft, einer fundamentalistischen Gruppe, die seit ihrer Gründung vor 84 Jahren meist als verbotene Organisation von der jeweiligen Regierung scharf ins Visier genommen worden war.",
+      "reference": "\"Today, the Egyptian people laid the foundation of a new life - absolute freedom, a genuine democracy and stability,\" said Morsi, a 60-year-old US-trained engineer from the Muslim Brotherhood, a fundamentalist group that has spent most of the 84 years since its inception as an outlawed organisation harshly targeted by successive governments.",
+      "hypothesis": "\"Today the Egyptian people have laid the foundation for a new life – absolute freedom, a real democracy and stability,\" said the 60-year-old Mursi, an engineer trained in the USA and a member of the Muslim Brotherhood, a fundamentalist group that, since its founding 84 years ago, has mostly been regarded as a banned organization by the respective government.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 2661,
+          "hypothesis": "\"Today the Egyptian people have laid the foundation for a new life – absolute freedom, a real democracy and stability,\" said the 60-year-old Mursi, an engineer trained in the USA and a member of the Muslim Brotherhood, a fundamentalist group that, since its founding 84 years ago, has mostly been regarded as a banned organization by the respective government.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 134,
+            "completion_tokens": 428,
+            "total_tokens": 562,
+            "cost": 0,
+            "is_byok": false,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "audio_tokens": 0,
+              "video_tokens": 0
+            },
+            "cost_details": {
+              "upstream_inference_cost": 0,
+              "upstream_inference_prompt_cost": 0,
+              "upstream_inference_completions_cost": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 348,
+              "image_tokens": 0,
+              "audio_tokens": 0
+            }
+          },
+          "cost": 0.0
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 428,
+        "total_tokens": 562,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 348,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      },
+      "cost": 0.0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "scorer": "gpt2",
+  "candidate_count": 2,
+  "ranking": "complete endings first, then GPT-2 perplexity",
+  "candidates": [
+    {
+      "source_file": "artifacts\\tinystories\\prompt-levels3-fixed.json",
+      "sample_index": 0,
+      "seed": 123,
+      "temperature": 0.7,
+      "prompt": "Once upon a time, there was a curious girl named Maya who found a mysterious key in her grandmother's attic.",
+      "text": "\nOnce upon a time, a little girl named Lucy lived in a house with a big attic. In the attic. The attic was a icy, cold place. Lucy loved her house. In the attic, there was a big treasure chest. Lucy liked the shiny things inside.\nOne day, Lucy found a little key to unlock the attic door. Lucy walked to a small open door with the key. \"Hello, Lucy! There is a secret door room in the attic!\" The door opened and Lucy saw a lot of trees, flowers, and people talking. She was very excited.\nLucy walked through the magic room and saw",
+      "gpt2_loss": 2.6774096488952637,
+      "gpt2_perplexity": 14.54736167352196,
+      "complete_ending": false,
+      "word_count": 105,
+      "distinct_word_ratio": 0.6285714285714286,
+      "repeated_bigram_ratio": 0.04807692307692313
+    },
+    {
+      "source_file": "artifacts\\tinystories\\prompt-levels3-fixed.json",
+      "sample_index": 1,
+      "seed": 123,
+      "temperature": 0.7,
+      "prompt": "Once upon a time, there was a curious girl named Maya who found a mysterious key in her grandmother's attic.",
+      "text": "\nOnce upon a time, in a small house, lived a little girl named Lily. In her chamber was very old. It was old and full of old old toys. Lily was very happy to find the key that could unlock her old closet.\nOne day, Lily found a box with an empty bag. She thought it was the key to put the box with her key. But when she closed the door, she knew she had to leave from playing with her toys. she put the box away and put them in her old room.\nLater, Lily wanted to to find her toys. She looked in the small chamber, but",
+      "gpt2_loss": 3.105625629425049,
+      "gpt2_perplexity": 22.323180646077258,
+      "complete_ending": false,
+      "word_count": 110,
+      "distinct_word_ratio": 0.5909090909090909,
+      "repeated_bigram_ratio": 0.08256880733944949
+    }
+  ]
+}

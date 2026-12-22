@@ -1,0 +1,13 @@
+{
+  "model": "Unbabel/wmt22-comet-da",
+  "sample_count": 500,
+  "scoring_seconds": 105.14747460000217,
+  "baseline": {
+    "system": "NLLB",
+    "mean": 0.8425930786132813,
+    "median": 0.8639416098594666,
+    "std": 0.08774915813673631,
+    "min": 0.33231619000434875,
+    "max": 0.9826801419258118
+  }
+}

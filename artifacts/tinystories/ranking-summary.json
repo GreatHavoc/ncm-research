@@ -1,0 +1,10 @@
+{
+  "candidate_count": 61,
+  "complete_endings": 11,
+  "gpt2_perplexity_min": 10.00920751322248,
+  "gpt2_perplexity_median": 14.64585516469565,
+  "gpt2_perplexity_mean": 15.421296134689063,
+  "best_complete_gpt2_perplexity": 10.078032423265311,
+  "best_source": "artifacts\\tinystories\\samples.json",
+  "best_sample_index": 1
+}

@@ -1,0 +1,280 @@
+{
+  "model": "poolside/laguna-xs-2.1",
+  "api_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "models_requested": [
+    "poolside/laguna-xs-2.1",
+    "google/gemma-3-12b-it",
+    "mistralai/mistral-large-4-1t-a52b",
+    "moonshotai/kimi-k3.1-pro",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "z-ai/glm-5.3-flash"
+  ],
+  "models_used": [
+    "poolside/laguna-xs-2.1"
+  ],
+  "rate_limit_fallbacks": [],
+  "sample_count": 5,
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "reasoning_effort": null,
+    "max_attempts": 3
+  },
+  "seconds": 2.032789400080219,
+  "bleu": 38.354722097753985,
+  "chrf": 66.01274956646435,
+  "numeric_consistency": 1.0,
+  "numeric_sentences": 2,
+  "adjacent_duplication_rate": 0.0,
+  "retried_samples": 0,
+  "prompt_tokens": 522,
+  "completion_tokens": 193,
+  "cost": 0.0,
+  "pricing": {
+    "prompt": "0",
+    "completion": "0"
+  },
+  "samples": [
+    {
+      "dataset_index": 102,
+      "source": "„Es gibt keinen Grund für eine Operation, wenn ein Aspirin auch ausreicht“, erläutert Randy Rentschler, der Leiter für Gesetzgebung und öffentliche Angelegenheiten der Kommission.",
+      "reference": "\"There is no need for radical surgery when all you need to do is take an aspirin,\" said Randy Rentschler, the commission's director of legislation and public affairs.",
+      "hypothesis": "\"There is no reason for an operation if an aspirin also suffices,\" explains Randy Rentschler, the head of legislation and public affairs for the commission.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 144,
+          "hypothesis": "\"There is no reason for an operation if an aspirin also suffices,\" explains Randy Rentschler, the head of legislation and public affairs for the commission.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 97,
+            "completion_tokens": 33,
+            "total_tokens": 130,
+            "prompt_tokens_details": {
+              "cached_tokens": 32
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 97,
+        "completion_tokens": 33,
+        "total_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 32
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 456,
+      "source": "Auf Fernsehbildern war zu sehen, wie zahlreiche Kranken- und Polizeiwagen vor einem Terminal vorfuhren.",
+      "reference": "Television footage revealed how numerous ambulances and police cars arrived at a terminal.",
+      "hypothesis": "On television images, it was seen how numerous hospital and police cars lined up in front of a terminal.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 498,
+          "hypothesis": "On television images, it was seen how numerous hospital and police cars lined up in front of a terminal.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 74,
+            "completion_tokens": 22,
+            "total_tokens": 96,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 74,
+        "completion_tokens": 22,
+        "total_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1003,
+      "source": "Mit Macheten und Messern bewaffnet erstachen sie am Dienstag den 11-Jährigen und warfen den Leichnam in einen Brunnen, berichtete die Zeitung \"El País\" am Donnerstag.",
+      "reference": "On Tuesday, armed with machetes and knives, they stabbed the 11-year-old to death and threw the body into a well, reported the \"El País\" newspaper on Thursday.",
+      "hypothesis": "Armed with machetes and knives, they stabbed the 11-year-old on Tuesday and threw the corpse into a well, reported the newspaper \"El País\" on Thursday.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 1045,
+          "hypothesis": "Armed with machetes and knives, they stabbed the 11-year-old on Tuesday and threw the corpse into a well, reported the newspaper \"El País\" on Thursday.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 99,
+            "completion_tokens": 40,
+            "total_tokens": 139,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 99,
+        "completion_tokens": 40,
+        "total_tokens": 139,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1126,
+      "source": "Im Anschluss an die Präsentation des Hochwasserschutzkonzepts nutzten die Teilnehmer die Gelegenheit, ihre Anliegen einzubringen.",
+      "reference": "In conjunction with the presentation of the flood protection concept, the participants made use of the opportunity to submit their concerns.",
+      "hypothesis": "Following the presentation of the flood protection concept, the participants took the opportunity to express their concerns.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 1168,
+          "hypothesis": "Following the presentation of the flood protection concept, the participants took the opportunity to express their concerns.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 86,
+            "completion_tokens": 20,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 86,
+        "completion_tokens": 20,
+        "total_tokens": 106,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2619,
+      "source": "„Heute hat das ägyptische Volk das Fundament für ein neues Leben gelegt – absolute Freiheit, eine echte Demokratie und Stabilität“, sagte der 60-jährige Mursi, ein in den USA ausgebildeter Ingenieur und Mitglied der Muslimbruderschaft, einer fundamentalistischen Gruppe, die seit ihrer Gründung vor 84 Jahren meist als verbotene Organisation von der jeweiligen Regierung scharf ins Visier genommen worden war.",
+      "reference": "\"Today, the Egyptian people laid the foundation of a new life - absolute freedom, a genuine democracy and stability,\" said Morsi, a 60-year-old US-trained engineer from the Muslim Brotherhood, a fundamentalist group that has spent most of the 84 years since its inception as an outlawed organisation harshly targeted by successive governments.",
+      "hypothesis": "\"Today the Egyptian people have laid the foundation for a new life – absolute freedom, true democracy and stability,\" said 60-year-old Mursi, an engineer trained in the USA and a member of the Muslim Brotherhood, a fundamentalist group that for 84 years since its founding has usually been placed on the target list of the respective government as a banned organization.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 2661,
+          "hypothesis": "\"Today the Egyptian people have laid the foundation for a new life – absolute freedom, true democracy and stability,\" said 60-year-old Mursi, an engineer trained in the USA and a member of the Muslim Brotherhood, a fundamentalist group that for 84 years since its founding has usually been placed on the target list of the respective government as a banned organization.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 166,
+            "completion_tokens": 78,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 166,
+        "completion_tokens": 78,
+        "total_tokens": 244,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    }
+  ]
+}

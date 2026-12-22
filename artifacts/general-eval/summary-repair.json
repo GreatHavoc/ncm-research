@@ -1,0 +1,84 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "api_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "models_requested": [
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "minimaxai/minimax-m3.1-flash",
+    "poolside/laguna-xs-2.1",
+    "mistralai/mistral-large-4-1t-a52b"
+  ],
+  "models_used": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+  ],
+  "rate_limit_fallbacks": [],
+  "sample_count": 1,
+  "pass_rate": 1.0,
+  "sampling": {
+    "temperature": 0.1,
+    "top_p": 0.8,
+    "seed": 42,
+    "reasoning_effort": "low",
+    "max_attempts": 3
+  },
+  "seconds": 3.605109700001776,
+  "retried_items": 0,
+  "prompt_tokens": 72,
+  "completion_tokens": 157,
+  "cost": 0.0,
+  "by_category": {
+    "summarization": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "items": [
+    {
+      "id": "summary-01",
+      "category": "summarization",
+      "prompt": "Summarize in no more than 12 words: The city council approved a new bus route after residents complained that the neighborhood had no direct connection to the train station.",
+      "answer": "Council approves bus route connecting neighborhood to train station.",
+      "passed": true,
+      "detail": "summary length 9, keywords ['bus', 'route', 'train', 'station']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "answer": "Council approves bus route connecting neighborhood to train station.",
+          "passed": true,
+          "detail": "summary length 9, keywords ['bus', 'route', 'train', 'station']",
+          "usage": {
+            "prompt_tokens": 72,
+            "completion_tokens": 157,
+            "total_tokens": 229,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 142
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 72,
+        "completion_tokens": 157,
+        "total_tokens": 229,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 142
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "summary-02",
+    "category": "summarization",
+    "prompt": "Summarize in no more than 10 words: The city installed solar panels and a battery system to keep public shelters running during power outages.",
+    "check": "summary",
+    "expected": [
+      "solar",
+      "battery",
+      "shelters"
+    ],
+    "max_words": 10
+  },
+  {
+    "id": "summary-03",
+    "category": "summarization",
+    "prompt": "Summarize in no more than 15 words: Health workers began a vaccine campaign after a sudden increase in hospital cases across three districts.",
+    "check": "summary",
+    "expected": [
+      "vaccine",
+      "hospital",
+      "districts"
+    ],
+    "max_words": 15
+  }
+]

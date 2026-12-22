@@ -1,0 +1,83 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "api_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "models_requested": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+  ],
+  "models_used": [
+    "nvidia/nemotron-3-ultra-550b-a55b"
+  ],
+  "rate_limit_fallbacks": [],
+  "sample_count": 1,
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "reasoning_effort": null,
+    "max_attempts": 3
+  },
+  "seconds": 6.8895167000591755,
+  "bleu": 43.92586096221492,
+  "chrf": 72.1743362642573,
+  "numeric_consistency": 1.0,
+  "numeric_sentences": 1,
+  "adjacent_duplication_rate": 0.0,
+  "retried_samples": 0,
+  "prompt_tokens": 134,
+  "completion_tokens": 363,
+  "cost": 0.0,
+  "pricing": {
+    "prompt": "0",
+    "completion": "0"
+  },
+  "samples": [
+    {
+      "dataset_index": 2619,
+      "source": "„Heute hat das ägyptische Volk das Fundament für ein neues Leben gelegt – absolute Freiheit, eine echte Demokratie und Stabilität“, sagte der 60-jährige Mursi, ein in den USA ausgebildeter Ingenieur und Mitglied der Muslimbruderschaft, einer fundamentalistischen Gruppe, die seit ihrer Gründung vor 84 Jahren meist als verbotene Organisation von der jeweiligen Regierung scharf ins Visier genommen worden war.",
+      "reference": "\"Today, the Egyptian people laid the foundation of a new life - absolute freedom, a genuine democracy and stability,\" said Morsi, a 60-year-old US-trained engineer from the Muslim Brotherhood, a fundamentalist group that has spent most of the 84 years since its inception as an outlawed organisation harshly targeted by successive governments.",
+      "hypothesis": "\"Today the Egyptian people laid the foundation for a new life – absolute freedom, a genuine democracy and stability,\" said the 60-year-old Mursi, a US-trained engineer and member of the Muslim Brotherhood, a fundamentalist group that since its founding 84 years ago has mostly been targeted by the respective government as a banned organization.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 2661,
+          "hypothesis": "\"Today the Egyptian people laid the foundation for a new life – absolute freedom, a genuine democracy and stability,\" said the 60-year-old Mursi, a US-trained engineer and member of the Muslim Brotherhood, a fundamentalist group that since its founding 84 years ago has mostly been targeted by the respective government as a banned organization.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 134,
+            "completion_tokens": 363,
+            "total_tokens": 497,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 290
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 134,
+        "completion_tokens": 363,
+        "total_tokens": 497,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 290
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    }
+  ]
+}

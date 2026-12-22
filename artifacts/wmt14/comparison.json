@@ -1,0 +1,32 @@
+{
+  "sample_count": 500,
+  "systems": {
+    "NCM": {
+      "bleu": 25.021258939070293,
+      "chrf": 53.22281724586517,
+      "comet": 0.7529930225014687,
+      "numeric_consistency": 0.8541666666666666,
+      "per_org_consistency": 0.46865671641791046,
+      "adjacent_duplication_rate": 0.274,
+      "generation_seconds": 156.2360992000904
+    },
+    "NLLB": {
+      "bleu": 32.48046846792401,
+      "chrf": 58.30963856331207,
+      "comet": 0.8425930786132813,
+      "numeric_consistency": 0.9270833333333334,
+      "per_org_consistency": 0.5791044776119403,
+      "adjacent_duplication_rate": 0.01,
+      "generation_seconds": 338.3819978000829
+    }
+  },
+  "baseline_minus_ncm": {
+    "bleu": 7.4592095288537195,
+    "chrf": 5.086821317446898,
+    "comet": 0.08960005611181254,
+    "numeric_consistency": 0.07291666666666674,
+    "per_org_consistency": 0.11044776119402983,
+    "adjacent_duplication_rate": -0.264,
+    "generation_seconds": 182.1458985999925
+  }
+}

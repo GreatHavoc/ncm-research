@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCM vs GPT-style translation — live</title>
+<style>
+  :root {
+    --bg: #0c0e10; --panel: #14171a; --panel-2: #101214; --line: #262b30;
+    --text: #e6e9ec; --muted: #8b949e; --gpt: #6ea8fe; --ncm: #e3b341; --error: #f47067;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 20px 48px; }
+  header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0; max-width: 780px; }
+  .badge { border: 1px solid var(--line); color: var(--muted); padding: 4px 10px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  .controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  textarea { width: 100%; min-height: 68px; resize: vertical; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 9px 10px; font: inherit; }
+  .control-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+  input[type=number] { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 7px 9px; font: inherit; width: 92px; }
+  button { background: #1b2025; border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 8px 14px; font: inherit; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: #3a424a; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button.primary { background: #1f2a38; border-color: #2f4a6b; }
+  .status { color: var(--muted); font-size: 12px; margin-left: auto; align-self: center; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .columns { grid-template-columns: 1fr; } }
+  .side-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 2px; }
+  .side-head h2 { font-size: 16px; margin: 0; font-weight: 600; }
+  .tag { font-size: 12px; color: var(--muted); text-align: right; }
+  .meta { font-size: 12px; color: var(--muted); margin: 2px 0 10px; }
+  .meter { height: 4px; background: var(--panel-2); border-radius: 2px; overflow: hidden; margin: 10px 0 6px; }
+  .meter > div { height: 100%; width: 0; transition: width 120ms linear; }
+  .gpt .meter > div { background: var(--gpt); }
+  .ncm .meter > div { background: var(--ncm); }
+  .counter { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; min-height: 76px; max-height: 104px; overflow-y: auto; margin: 10px 0; padding: 8px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; }
+  .chip { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #1a2027; border: 1px solid #2a3440; color: #c9d6e4; padding: 1px 5px; border-radius: 4px; white-space: pre; }
+  .output { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 12px; min-height: 150px; max-height: 300px; overflow-y: auto; font: 14px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .output mark { background: #3a2f12; color: #f0d58c; border-radius: 2px; padding: 0 1px; }
+  .output .placeholder { color: var(--muted); }
+  .output .error { color: var(--error); }
+  .note { color: var(--muted); font-size: 12px; margin: 10px 0 0; }
+  .ladder { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; align-items: end; height: 78px; padding: 8px 8px 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; margin: 10px 0 8px; }
+  .rung { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+  .rung .bar { width: 100%; background: #2a3037; border-radius: 2px 2px 0 0; transition: background 120ms linear; }
+  .rung.done .bar { background: #6b5a2c; }
+  .rung.active .bar { background: var(--ncm); }
+  .rung.active { color: var(--text); }
+  .history { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+  .history-row { display: grid; grid-template-columns: 30px 68px 1fr; gap: 8px; align-items: baseline; text-align: left; background: transparent; border: 1px solid transparent; padding: 4px 6px; border-radius: 4px; color: var(--muted); font-size: 12px; cursor: pointer; }
+  .history-row:hover { background: var(--panel-2); }
+  .history-row.active { background: var(--panel-2); border-color: var(--line); color: var(--text); }
+  .history-row .lvl { color: var(--ncm); font-weight: 600; }
+  .history-row .preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .history-row .codes { white-space: nowrap; }
+  h2.section { font-size: 16px; margin: 0 0 10px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  tr:last-child td { border-bottom: 0; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 16px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>NCM vs GPT-style translation — live</h1>
+      <p class="sub">Type a German sentence. Both models translate it now: the hosted model streams one token at a time, the local NCM model decodes level by level from coarse to fine.</p>
+    </div>
+    <span class="badge">live · local NCM + NVIDIA NIM</span>
+  </header>
+
+  <section class="panel controls">
+    <label class="field" for="source">German source text</label>
+    <textarea id="source" maxlength="2000">Der Wert beträgt 4,9 Millionen Euro.</textarea>
+    <div class="control-row">
+      <label class="field">Seed <input id="seed" type="number" value="42" min="0" step="1"></label>
+      <button id="translate" class="primary" type="button">Translate</button>
+      <span id="status" class="status">Ready</span>
+    </div>
+  </section>
+
+  <section class="columns">
+    <article class="panel side gpt">
+      <div class="side-head"><h2>GPT-style</h2><span class="tag">hosted via NVIDIA NIM · token by token</span></div>
+      <p class="meta" id="gpt-meta"></p>
+      <div class="meter"><div id="gpt-bar"></div></div>
+      <div class="counter" id="gpt-counter">Waiting for a translation</div>
+      <div class="chips" id="gpt-chips" aria-label="Streamed chunks"></div>
+      <div class="output" id="gpt-output"><span class="placeholder">Translation streams here.</span></div>
+      <p class="note">The hosted model reads the German text and streams the translation live as token chunks. Generation is still sequential: every next token needs its own forward pass.</p>
+    </article>
+
+    <article class="panel side ncm">
+      <div class="side-head"><h2>NCM</h2><span class="tag">local WMT14 checkpoint · one level per pass</span></div>
+      <p class="meta" id="ncm-meta"></p>
+      <div class="ladder" id="ncm-ladder" aria-label="NCM levels"></div>
+      <div class="meter"><div id="ncm-bar"></div></div>
+      <div class="counter" id="ncm-counter">Waiting for a translation</div>
+      <div class="counter" id="ncm-level-label"></div>
+      <div class="output" id="ncm-output"><span class="placeholder">Levels appear here.</span></div>
+      <div class="history" id="ncm-history" aria-label="Level history"></div>
+      <p class="note">NCM reads the same German text as a prefix, then predicts every code of the next level in parallel: 1 code, then 4, 8, 14, … 64. A frozen VQ-VAE decoder renders the full translation after each level. The page reveals the 11 levels in order once the pass finishes (about half a second).</p>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2 class="section">What is different</h2>
+    <table>
+      <thead><tr><th></th><th>GPT-style (autoregressive)</th><th>NCM (next-concept modeling)</th></tr></thead>
+      <tbody>
+        <tr><td>Unit per pass</td><td>One token</td><td>One level: all codes at 1, 4, 8, … 64 positions, predicted together</td></tr>
+        <tr><td>Order</td><td>Left to right</td><td>Coarse to fine</td></tr>
+        <tr><td>Source conditioning</td><td>German text as prompt tokens</td><td>Up to 96 source tokens encoded as a fixed prefix</td></tr>
+        <tr><td>What the next pass conditions on</td><td>Every earlier token (causal mask)</td><td>The previous level's latent, resized to the new level</td></tr>
+        <tr><td>Text output</td><td>One token appended per pass</td><td>Frozen VQ-VAE decoder renders the whole translation after each level</td></tr>
+        <tr><td>Where it runs</td><td>NVIDIA NIM, <code>nvidia/nemotron-3-ultra-550b-a55b</code></td><td>This machine, released WMT14 checkpoint</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    NCM: Stanford Hazy Research released WMT14 checkpoint, 120.0M generator + 144.0M VQ-VAE tokenizer, 11 levels (1, 4, 8, 14, 20, 26, 32, 40, 48, 56, 64 codes), greedy decoding. GPT-style: <code>nvidia/nemotron-3-ultra-550b-a55b</code> via NVIDIA NIM, temperature 0.2, top-p 0.9, streamed live. The NVIDIA API key stays in the server environment and is never sent to the page. Model sizes differ a lot, so this compares decoding behavior and live output, not equal-size models.
+  </footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const state = { controller: null, timers: [], data: null, ncmSeconds: null, gptSeconds: null, gptUpdates: 0, gptTimer: null, gptStarted: 0, gptDone: false };
+
+function clearTimers() {
+  state.timers.forEach(clearTimeout);
+  state.timers = [];
+  if (state.gptTimer) clearInterval(state.gptTimer);
+  state.gptTimer = null;
+}
+function later(fn, ms) { state.timers.push(setTimeout(fn, ms)); }
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function setStatus(text) { $("status").textContent = text; }
+
+function wordDiff(prev, next) {
+  const a = prev.split(/(\s+)/).filter(Boolean);
+  const b = next.split(/(\s+)/).filter(Boolean);
+  const n = a.length, m = b.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+  const out = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) { out.push(escapeHtml(a[i])); i++; j++; }
+    else if (dp[i + 1][j] >= dp[i][j + 1]) { i++; }
+    else { out.push("<mark>" + escapeHtml(b[j]) + "</mark>"); j++; }
+  }
+  while (j < m) { out.push("<mark>" + escapeHtml(b[j]) + "</mark>"); j++; }
+  return out.join("");
+}
+
+function resetPanels() {
+  state.data = null;
+  state.ncmSeconds = null;
+  state.gptSeconds = null;
+  state.gptUpdates = 0;
+  state.gptDone = false;
+  $("gpt-meta").textContent = "nvidia/nemotron-3-ultra-550b-a55b · temperature 0.2 · top-p 0.9";
+  $("gpt-chips").innerHTML = "";
+  $("gpt-output").innerHTML = '<span class="placeholder">Translation streams here.</span>';
+  $("gpt-bar").style.width = "0%";
+  $("gpt-counter").textContent = "Waiting for the first token…";
+  $("ncm-meta").textContent = "WMT14 NCM (released checkpoint) · 120.0M generator + 144.0M tokenizer";
+  $("ncm-ladder").innerHTML = "";
+  $("ncm-history").innerHTML = "";
+  $("ncm-output").innerHTML = '<span class="placeholder">Levels appear here.</span>';
+  $("ncm-bar").style.width = "0%";
+  $("ncm-counter").textContent = "Waiting for the first level…";
+  $("ncm-level-label").textContent = "";
+  for (let level = 1; level <= 11; level++) {
+    const col = document.createElement("div");
+    col.className = "rung";
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.height = "8px";
+    const label = document.createElement("span");
+    label.textContent = level;
+    col.append(bar, label);
+    $("ncm-ladder").appendChild(col);
+  }
+}
+
+function startGptTimer() {
+  state.gptStarted = performance.now();
+  state.gptTimer = setInterval(() => {
+    if (state.gptDone) return;
+    const seconds = ((performance.now() - state.gptStarted) / 1000).toFixed(1);
+    $("gpt-counter").textContent = "Streaming · " + state.gptUpdates + " update" + (state.gptUpdates === 1 ? "" : "s") + " · " + seconds + " s";
+  }, 100);
+}
+
+function handleGptDelta(data) {
+  state.gptUpdates += 1;
+  const chips = $("gpt-chips");
+  const chip = document.createElement("span");
+  chip.className = "chip";
+  chip.textContent = data.content.replace(/\n/g, "↵");
+  chips.appendChild(chip);
+  chips.scrollTop = chips.scrollHeight;
+  const output = $("gpt-output");
+  if (output.querySelector(".placeholder") || output.querySelector(".error")) output.textContent = "";
+  output.textContent += data.content;
+  output.scrollTop = output.scrollHeight;
+  if (!state.gptTimer) startGptTimer();
+}
+
+function handleGptDone(data) {
+  state.gptSeconds = data.seconds;
+  state.gptDone = true;
+  if (state.gptTimer) clearInterval(state.gptTimer);
+  state.gptTimer = null;
+  $("gpt-bar").style.width = "100%";
+  $("gpt-counter").textContent = "Done · " + data.seconds.toFixed(2) + " s · " + state.gptUpdates + " streamed update" + (state.gptUpdates === 1 ? "" : "s");
+  updateStatus();
+}
+
+function handleNcm(data) {
+  state.data = data;
+  state.ncmSeconds = data.seconds;
+  $("ncm-meta").textContent = data.model + " · " + (data.generator_parameters / 1e6).toFixed(1) + "M generator + " + (data.tokenizer_parameters / 1e6).toFixed(1) + "M tokenizer";
+  const ladder = $("ncm-ladder");
+  ladder.innerHTML = "";
+  const maxCodes = Math.max(...data.levels);
+  data.levels.forEach((codes, i) => {
+    const col = document.createElement("div");
+    col.className = "rung";
+    col.title = "Level " + (i + 1) + ": " + codes + " code" + (codes === 1 ? "" : "s");
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.height = 8 + (codes / maxCodes) * 44 + "px";
+    const label = document.createElement("span");
+    label.textContent = i + 1;
+    col.append(bar, label);
+    ladder.appendChild(col);
+  });
+  const history = $("ncm-history");
+  history.innerHTML = "";
+  data.steps.forEach((step, i) => {
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "history-row";
+    row.innerHTML = '<span class="lvl">L' + step.level + '</span><span class="codes">' + step.codes + ' code' + (step.codes === 1 ? "" : "s") + '</span><span class="preview">pending</span>';
+    row.addEventListener("click", () => selectNcmLevel(i));
+    history.appendChild(row);
+  });
+  const delay = Math.max(80, Math.round(1500 / data.steps.length));
+  data.steps.forEach((_, i) => later(() => showNcmStep(i), i * delay));
+  later(updateStatus, data.steps.length * delay);
+}
+
+function selectNcmLevel(i) {
+  const data = state.data;
+  if (!data) return;
+  const step = data.steps[i];
+  const prev = i > 0 ? data.steps[i - 1].text : "";
+  $("ncm-output").innerHTML = i > 0 ? wordDiff(prev, step.text) : escapeHtml(step.text);
+  $("ncm-level-label").textContent = "Full " + data.tokens + "-token translation rendered from the level " + step.level + " latent";
+  document.querySelectorAll("#ncm-history .history-row").forEach((row, index) => row.classList.toggle("active", index === i));
+  document.querySelectorAll("#ncm-ladder .rung").forEach((col, index) => {
+    col.classList.toggle("active", index === i);
+    col.classList.toggle("done", index <= i);
+  });
+}
+
+function showNcmStep(i) {
+  const data = state.data;
+  if (!data) return;
+  const step = data.steps[i];
+  const preview = document.querySelectorAll("#ncm-history .history-row")[i].querySelector(".preview");
+  preview.textContent = step.text.replace(/\s+/g, " ").trim().slice(0, 120) + "…";
+  selectNcmLevel(i);
+  $("ncm-counter").textContent = "Level " + (i + 1) + " / " + data.steps.length + " · " + step.codes + " code" + (step.codes === 1 ? "" : "s") + " in parallel";
+  $("ncm-bar").style.width = ((i + 1) / data.steps.length) * 100 + "%";
+}
+
+function updateStatus() {
+  const ncmDone = state.ncmSeconds !== null;
+  const gptDone = state.gptSeconds !== null;
+  if (!ncmDone && !gptDone) return;
+  if (ncmDone && gptDone) {
+    setStatus("Both answered · NCM " + state.ncmSeconds.toFixed(2) + " s · GPT-style " + state.gptSeconds.toFixed(2) + " s · seed " + (state.seed ?? ""));
+  } else if (ncmDone) {
+    setStatus("NCM answered in " + state.ncmSeconds.toFixed(2) + " s · waiting for GPT-style · seed " + (state.seed ?? ""));
+  } else {
+    setStatus("GPT-style answered in " + state.gptSeconds.toFixed(2) + " s · waiting for NCM · seed " + (state.seed ?? ""));
+  }
+}
+
+function handleError(data) {
+  const side = data.side === "gpt" ? "gpt" : "ncm";
+  $(side + "-output").innerHTML = '<span class="error">' + escapeHtml(data.message) + '</span>';
+  $(side + "-counter").textContent = "Error";
+  if (side === "gpt" && state.gptTimer) { clearInterval(state.gptTimer); state.gptTimer = null; }
+  setStatus((side === "gpt" ? "GPT-style" : "NCM") + " failed");
+}
+
+async function translate() {
+  const text = $("source").value.trim();
+  if (!text) { setStatus("Enter German text first"); return; }
+  if (state.controller) state.controller.abort();
+  clearTimers();
+  resetPanels();
+  const seed = Number($("seed").value);
+  state.seed = seed;
+  state.controller = new AbortController();
+  $("translate").disabled = true;
+  setStatus("Translating…");
+  try {
+    const response = await fetch("/api/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, seed }),
+      signal: state.controller.signal,
+    });
+    if (!response.ok) {
+      const payload = await response.json().catch(() => ({}));
+      throw new Error(payload.error || "request failed");
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let index;
+      while ((index = buffer.indexOf("\n\n")) >= 0) {
+        const block = buffer.slice(0, index);
+        buffer = buffer.slice(index + 2);
+        let event = "message", data = "";
+        for (const line of block.split("\n")) {
+          if (line.startsWith("event:")) event = line.slice(6).trim();
+          else if (line.startsWith("data:")) data += line.slice(5).trim();
+        }
+        if (!data) continue;
+        const payload = JSON.parse(data);
+        if (event === "gpt_delta") handleGptDelta(payload);
+        else if (event === "gpt_done") handleGptDone(payload);
+        else if (event === "ncm") handleNcm(payload);
+        else if (event === "error") handleError(payload);
+      }
+    }
+    if (state.gptSeconds === null && !$("gpt-output").querySelector(".error")) {
+      state.gptDone = true;
+      if (state.gptTimer) { clearInterval(state.gptTimer); state.gptTimer = null; }
+    }
+    if (state.gptDone && state.ncmSeconds === null && state.data === null) setStatus("Request finished");
+    updateStatus();
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    setStatus("Error: " + error.message);
+    $("gpt-output").innerHTML = '<span class="error">' + escapeHtml(error.message) + '</span>';
+  } finally {
+    $("translate").disabled = false;
+  }
+}
+
+$("translate").addEventListener("click", translate);
+$("source").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) translate();
+});
+const params = new URLSearchParams(location.search);
+if (params.get("text")) {
+  $("source").value = params.get("text");
+  if (params.get("seed")) $("seed").value = params.get("seed");
+  translate();
+}
+</script>
+</body>
+</html>

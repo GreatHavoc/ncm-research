@@ -1,0 +1,2437 @@
+{
+  "model": "minimaxai/minimax-m3.1-flash",
+  "api_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "models_requested": [
+    "minimaxai/minimax-m3.1-flash",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "poolside/laguna-xs-2.1",
+    "mistralai/mistral-large-4-1t-a52b",
+    "moonshotai/kimi-k3.1-pro",
+    "z-ai/glm-5.3-flash",
+    "stepfun-ai/step-5-preview"
+  ],
+  "models_used": [
+    "minimaxai/minimax-m3.1-flash",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "poolside/laguna-xs-2.1"
+  ],
+  "rate_limit_fallbacks": [
+    {
+      "attempt": 3,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 2,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "to_model": "poolside/laguna-xs-2.1",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "to_model": "poolside/laguna-xs-2.1",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "to_model": "poolside/laguna-xs-2.1",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "to_model": "poolside/laguna-xs-2.1",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "to_model": "poolside/laguna-xs-2.1",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "to_model": "poolside/laguna-xs-2.1",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 2,
+      "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "to_model": "poolside/laguna-xs-2.1",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 1,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    }
+  ],
+  "sample_count": 38,
+  "sampling": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "seed": 42,
+    "reasoning_effort": null,
+    "max_attempts": 3
+  },
+  "seconds": 246.5747448001057,
+  "bleu": 30.49397276120133,
+  "chrf": 60.879660386328815,
+  "numeric_consistency": 1.0,
+  "numeric_sentences": 19,
+  "adjacent_duplication_rate": 0.05263157894736842,
+  "retried_samples": 6,
+  "prompt_tokens": 6250,
+  "completion_tokens": 9797,
+  "cost": 0.0,
+  "pricing": {
+    "prompt": "0",
+    "completion": "0"
+  },
+  "samples": [
+    {
+      "dataset_index": 6,
+      "source": "Die gestern offiziell in Betrieb genommene Anlage sei wichtig für den Kreuzungsbereich Sulzbachweg/Kirchstraße.",
+      "reference": "The system, which officially became operational yesterday, is of importance to the Sulzbachweg/Kirchstrasse junction.",
+      "hypothesis": "The facility officially commissioned yesterday is important for the Sulzbachweg/Kirchstraße intersection area.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 48,
+          "hypothesis": "The facility officially commissioned yesterday is important for the Sulzbachweg/Kirchstraße intersection area.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 226,
+            "completion_tokens": 227,
+            "total_tokens": 453,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 204
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 226,
+        "completion_tokens": 227,
+        "total_tokens": 453,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 204
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 29,
+      "source": "Der Theatermacher verbindet etwa Elemente aus dem autobiografisch geprägten Roman \"Der Leibeigene\" (1987) mit Prosaminiaturen aus \"Leichnam, seine Familie belauernd\" (2003).",
+      "reference": "The theatre producer has thus combined elements from the autobiographically inspired novel \"Der Leibeigene\" (1987) [The Bondsman] featuring prose miniatures from \"Leichnam, seine Familie belauernd\" (2003) [Corpse, stalking his family].",
+      "hypothesis": "The theater-maker roughly combines elements from the autobiographical novel “Der Leibeigene” (1987) with prose miniatures from “Leichnam, seine Familie belauernd” (2003).",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 71,
+          "hypothesis": "The theater-maker roughly combines elements from the autobiographical novel “Der Leibeigene” (1987) with prose miniatures from “Leichnam, seine Familie belauernd” (2003).",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 252,
+            "completion_tokens": 412,
+            "total_tokens": 664,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 370
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 252,
+        "completion_tokens": 412,
+        "total_tokens": 664,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 370
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 207,
+      "source": "Am 21. Juni zusammen mit der Sonnwendfeier des Schwarzwaldvereins, am 12. Juli in der Arena mit Feuerwerk und am 13. Dezember als erstes Konzert der Stadtmusik in der neuen Festhalle.",
+      "reference": "On 21 June, in conjunction with the Schwarzwaldverein [Black Forest Association] Mid-Summer Festival, on 12 July in the Arena, accompanied by fireworks, and on 13 December as the first concert put on by the Stadtmusik (Town Musical Society) in the new Festival Hall.",
+      "hypothesis": "On June 21, together with the Schwarzwaldverein’s midsummer celebration, on July 12 in the arena with fireworks, and on December 13 as the first concert of the city music ensemble in the new festival hall.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 249,
+          "hypothesis": "On June 21, together with the Schwarzwaldverein’s midsummer celebration, on July 12 in the arena with fireworks, and on December 13 as the first concert of the city music ensemble in the new festival hall.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 249,
+            "completion_tokens": 428,
+            "total_tokens": 677,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 384
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 249,
+        "completion_tokens": 428,
+        "total_tokens": 677,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 384
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 208,
+      "source": "Diese wird im Jubiläumsjahr fertig und eingeweiht, der offizielle Termin ist am letzten Septemberwochenende, am 27. und 28. September.",
+      "reference": "This venue will be completed and inaugurated in the anniversary year, with the official date set for the last weekend in September, on 27 and 28 September.",
+      "hypothesis": "It will be completed and inaugurated in the anniversary year; the official date is the last weekend of September, on September 27 and 28.",
+      "selected_attempt": 3,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 250,
+          "hypothesis": "This will be completed and inaugurated in the anniversary year. The official date is the last weekend in September, September 27 and 28.",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 237,
+            "completion_tokens": 164,
+            "total_tokens": 401,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 135
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 251,
+          "hypothesis": "It will be completed and inaugurated in the anniversary year; the official date is the last weekend of September, September 27 and 28.",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 316,
+            "total_tokens": 574,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 287
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 3,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 252,
+          "hypothesis": "It will be completed and inaugurated in the anniversary year; the official date is the last weekend of September, on September 27 and 28.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 99,
+            "completion_tokens": 298,
+            "total_tokens": 397,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 265
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 3,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 99,
+        "completion_tokens": 298,
+        "total_tokens": 397,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 265
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 237,
+      "source": "Ungeachtet dessen wurde dem Umbau des Bahnübergangs mehrheitlich zugestimmt mit der Maßgabe, dass die erforderliche Stützmauer so gebaut wird, dass die Stadt die anschließende Straße Richtung \"Bahnhofstraße\" gegebenenfalls für Begegnungsverkehr auf rund 5,5 Meter ausbauen könne.",
+      "reference": "Nevertheless, the reconstruction of the railway crossing was consented to by a majority, on the provision that the required supporting wall be built in such a way that the town could, if required, extend the connecting road in the \"Bahnhofstraße\" direction to around 5.5 metres to accommodate oncoming traffic.",
+      "hypothesis": "Nevertheless, the reconstruction of the railway crossing was approved by a majority, with the proviso that the required retaining wall be built so that the city can, if necessary, expand the adjoining road towards \"Bahnhofstraße\" to approximately 5.5 meters for two-way traffic.",
+      "selected_attempt": 3,
+      "quality_issues": [
+        "adjacent duplication"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 279,
+          "hypothesis": "Despite this, a majority approved the reconstruction of the railway crossing, on condition that the necessary retaining wall be built in such a way that the city can, if necessary, widen the adjoining road toward “Bahnhofstraße” to approximately 5.5 metres to accommodate two-way traffic.",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 343,
+            "total_tokens": 614,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 282
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 280,
+          "hypothesis": "Nevertheless, the conversion of the level crossing was approved by a majority, subject to the condition that the required retaining wall be built so that the city can, if necessary, widen the adjacent road towards \"Bahnhofstraße\" to approximately 5.5 meters for two-way traffic.",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 132,
+            "completion_tokens": 293,
+            "total_tokens": 425,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 234
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 3,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 281,
+          "hypothesis": "Nevertheless, the reconstruction of the railway crossing was approved by a majority, with the proviso that the required retaining wall be built so that the city can, if necessary, expand the adjoining road towards \"Bahnhofstraße\" to approximately 5.5 meters for two-way traffic.",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 132,
+            "completion_tokens": 267,
+            "total_tokens": 399,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 208
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 2,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 132,
+        "completion_tokens": 267,
+        "total_tokens": 399,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 208
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 248,
+      "source": "Esa entscheidet über große Weltraummissionen: Missionen für Milliarden",
+      "reference": "ESA makes decision on major space missions: Missions costing billions",
+      "hypothesis": "ESA decides on major space missions: projects costing billions",
+      "selected_attempt": 2,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 290,
+          "hypothesis": "ESA decides on major space missions: Missions for billions",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 58,
+            "completion_tokens": 101,
+            "total_tokens": 159,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 87
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 291,
+          "hypothesis": "ESA decides on major space missions: projects costing billions",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 79,
+            "completion_tokens": 265,
+            "total_tokens": 344,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 251
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 79,
+        "completion_tokens": 265,
+        "total_tokens": 344,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 251
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 401,
+      "source": "Den ganzen Hintergrundbericht dazu finden Sie im Allgäuer Anzeigeblatt vom 31.10.2013 (Seite 33).",
+      "reference": "The complete background report on this can be found in the \"Allgäuer Anzeigeblatt\" newspaper dated 31/10/2013 (page 33).",
+      "hypothesis": "You can find the complete background report on this in the Allgäuer Anzeigeblatt dated 31.10.2013 (page 33).",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 443,
+          "hypothesis": "You can find the complete background report on this in the Allgäuer Anzeigeblatt dated 31.10.2013 (page 33).",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 231,
+            "completion_tokens": 212,
+            "total_tokens": 443,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 177
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 231,
+        "completion_tokens": 212,
+        "total_tokens": 443,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 177
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 424,
+      "source": "„Das langsame Voranschreiten der Flugtest – auch wenn sie offensichtlich Bombardiers interner Planung entsprechen – bestärkt unsere Ansicht, dass sich die Inbetriebnahme auf das erste Quartal 2015 verschiebt“, sagte Doerksen.",
+      "reference": "\"This slow pace of flight testing - although in line with Bombardier's internal schedule apparently - reinforces our view that entry-into-service will be pushed to Q1/15,\" said Doerksen.",
+      "hypothesis": "“The slow progress of flight testing—even though it apparently matches Bombardier’s internal schedule—reinforces our view that entry into service will be postponed to the first quarter of 2015,” said Doerksen.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 466,
+          "hypothesis": "“The slow progress of flight testing—even though it apparently matches Bombardier’s internal schedule—reinforces our view that entry into service will be postponed to the first quarter of 2015,” said Doerksen.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 254,
+            "completion_tokens": 519,
+            "total_tokens": 773,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 474
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 254,
+        "completion_tokens": 519,
+        "total_tokens": 773,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 474
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 447,
+      "source": "Ein Reisender erzählte dem Sender CNN, viele Menschen hätten in Panik Schutz gesucht.",
+      "reference": "One traveller told the broadcaster CNN about how many people had sought protection in panic.",
+      "hypothesis": "A traveler told CNN that many people had sought shelter in panic.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 489,
+          "hypothesis": "A traveler told CNN that many people had sought shelter in panic.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 218,
+            "completion_tokens": 111,
+            "total_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 95
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 218,
+        "completion_tokens": 111,
+        "total_tokens": 329,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 95
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 511,
+      "source": "Am Samstag, 26. Oktober, wird diese außergewöhnliche Messe ab 19 während der Abendmesse in der St. Martinuskirche Dunningen und am Sonntag, 27. Oktober, ab 10.15 Uhr beim Gottesdienst in der St. Johannes Baptistkirche in Lackendorf zu hören sein.",
+      "reference": "On Saturday 26 October, this exceptional mass will be heard from 7.00 p.m. during the evening mass in the St. Marinuskirche Dunningen and on Sunday 27 October, from 10.15, at the service in the St. Johannes Baptistkirche in Lackendorf.",
+      "hypothesis": "On Saturday, October 26, this extraordinary Mass will be heard from 7 PM during the evening Mass at St. Martinus Church in Dunningen, and on Sunday, October 27, from 10:15 AM during the service at St. John the Baptist Church in Lackendorf.",
+      "selected_attempt": 2,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 553,
+          "hypothesis": "",
+          "issues": [
+            "empty output",
+            "truncated output"
+          ],
+          "usage": {
+            "prompt_tokens": 113,
+            "completion_tokens": 1024,
+            "total_tokens": 1137,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1024
+            },
+            "finish_reason": "length",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 554,
+          "hypothesis": "On Saturday, October 26, this extraordinary Mass will be heard from 7 PM during the evening Mass at St. Martinus Church in Dunningen, and on Sunday, October 27, from 10:15 AM during the service at St. John the Baptist Church in Lackendorf.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 137,
+            "completion_tokens": 367,
+            "total_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 302
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 367,
+        "total_tokens": 504,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 302
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 634,
+      "source": "Nass wurde deshalb auch der FC-Vorsitzende Albrecht Schlenker, der von der Erfüllung eines Traums sprach.",
+      "reference": "Thus, FC Chairman Albrecht Schlenker, who spoke of the fulfilment of a dream, also got fairly wet.",
+      "hypothesis": "Therefore, FC chairman Albrecht Schlenker also got wet, who spoke of the fulfillment of a dream.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 676,
+          "hypothesis": "Therefore, FC chairman Albrecht Schlenker also got wet, who spoke of the fulfillment of a dream.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 69,
+            "completion_tokens": 827,
+            "total_tokens": 896,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 804
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 69,
+        "completion_tokens": 827,
+        "total_tokens": 896,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 804
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 644,
+      "source": "Konkrete Planungen wurden vor zwei Jahren aufgenommen, als der FC die Schabelstube in Erbpacht übernahm, eine Kostenbeteiligung von 100 000 Euro für den Bau des Platzes zusagte und das Land Fördermittel von 104 000 Euro billigte.",
+      "reference": "Specific plans were drawn up two years ago, when the FC inherited the Schabelstube in leasehold, promised a contribution of EUR 100,000 for the construction of the pitch and the state approved a subsidy of EUR 104,000.",
+      "hypothesis": "Concrete plans were initiated two years ago, when the FC took over the Schabelstube on a leasehold basis, committed 100,000 euros toward the construction of the pitch, and the state approved funding of 104,000 euros.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 686,
+          "hypothesis": "Concrete plans were initiated two years ago, when the FC took over the Schabelstube on a leasehold basis, committed 100,000 euros toward the construction of the pitch, and the state approved funding of 104,000 euros.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 260,
+            "completion_tokens": 277,
+            "total_tokens": 537,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 227
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 260,
+        "completion_tokens": 277,
+        "total_tokens": 537,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 227
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 666,
+      "source": "Nach Angaben der Polizei war eine 41-Jährige aus Müsch gegen 21.15 Uhr mit ihrem Wagen auf dem Kempener Außenring in Richtung Grefrath unterwegs.",
+      "reference": "According to information from the police, a 41-year-old from Müsch was travelling in his car on the Kempener bypass in the direction of Grefrath, at around 9.15 p.m..",
+      "hypothesis": "According to police reports, a 41-year-old woman from Müsch was driving her car on the Kempener Außenring toward Grefrath at around 9:15 p.m.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 708,
+          "hypothesis": "According to police reports, a 41-year-old woman from Müsch was driving her car on the Kempener Außenring toward Grefrath at around 9:15 p.m.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 240,
+            "completion_tokens": 241,
+            "total_tokens": 481,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 201
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 240,
+        "completion_tokens": 241,
+        "total_tokens": 481,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 201
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 942,
+      "source": "Zudem führt die Kindertrachtentanzgruppe aus Gutach um 11.30 Uhr traditionelle Tänze vor.",
+      "reference": "The traditional children's dance group from Gutach will also be performing at 11:30 a.m.",
+      "hypothesis": "In addition, the children’s traditional costume dance group from Gutach will perform traditional dances at 11:30 a.m.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 984,
+          "hypothesis": "In addition, the children’s traditional costume dance group from Gutach will perform traditional dances at 11:30 a.m.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 223,
+            "completion_tokens": 175,
+            "total_tokens": 398,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 148
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 223,
+        "completion_tokens": 175,
+        "total_tokens": 398,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 148
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1010,
+      "source": "Zuhälter muss ins Gefängnis",
+      "reference": "Pimp must go to prison",
+      "hypothesis": "Pimp must go to prison",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 1052,
+          "hypothesis": "Pimp must go to prison",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 206,
+            "completion_tokens": 77,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 70
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 206,
+        "completion_tokens": 77,
+        "total_tokens": 283,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 70
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1016,
+      "source": "Durch Konfiszierung von Handys und SIM-Karten unterband er Kontakte der Frauen zur Außenwelt.",
+      "reference": "He prevented the women from making contact with the outside world by confiscating their mobile phones and SIM cards.",
+      "hypothesis": "By confiscating mobile phones and SIM cards, he cut off the women's contacts with the outside world.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 1058,
+          "hypothesis": "By confiscating mobile phones and SIM cards, he cut off the women's contacts with the outside world.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 222,
+            "completion_tokens": 217,
+            "total_tokens": 439,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 196
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 222,
+        "completion_tokens": 217,
+        "total_tokens": 439,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 196
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1043,
+      "source": "Die Stadt legte Berufung gegen ihre Einschätzung und die angeordneten Abhilfemaßnahmen ein, einschließlich der Entscheidung, eine Überwachungsstelle einzurichten, die die Polizei bei der Änderung ihrer Richtlinie und des entsprechenden Schulungsprogramms unterstützen solle.",
+      "reference": "The city appealed her findings and her remedial orders, including a decision to assign a monitor to help the police department changes its policy and training program associated with it.",
+      "hypothesis": "The city filed an appeal against its assessment and the ordered remedial measures, including the decision to establish a monitoring body that was to support the police in revising their policy and the corresponding training program.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 1085,
+          "hypothesis": "The city filed an appeal against its assessment and the ordered remedial measures, including the decision to establish a monitoring body that was to support the police in revising their policy and the corresponding training program.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 137,
+            "completion_tokens": 41,
+            "total_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        },
+        {
+          "attempt": 1,
+          "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "to_model": "poolside/laguna-xs-2.1",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 137,
+        "completion_tokens": 41,
+        "total_tokens": 178,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1081,
+      "source": "Staatsanwalt Andrew Edis QC erklärte dem Gericht im Old Bailey, News of the World habe im Mai 2005 ein falsches Gerücht dahingehend gehört, dass Clarke ein Verhältnis mit seiner „attraktiven Sonderberaterin“ Hannah Pawlby hätte.",
+      "reference": "Prosecutor Andrew Edis QC told the Old Bailey that the News of the World heard a false rumour in May 2005 that Clarke was seeing his \"attractive special adviser,\" Hannah Pawlby.",
+      "hypothesis": "Prosecutor Andrew Edis QC told the court at the Old Bailey that News of the World had heard a false rumor in May 2005 that Clarke was having an affair with his “attractive special adviser” Hannah Pawlby.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 1123,
+          "hypothesis": "Prosecutor Andrew Edis QC told the court at the Old Bailey that News of the World had heard a false rumor in May 2005 that Clarke was having an affair with his “attractive special adviser” Hannah Pawlby.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 103,
+            "completion_tokens": 273,
+            "total_tokens": 376,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 220
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 103,
+        "completion_tokens": 273,
+        "total_tokens": 376,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 220
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1115,
+      "source": "Zugrunde gelegt ist der Planung der Schutz vor einem laut Deutschen Wetterdienst statistisch alle 100 Jahre zu erwartenden Hochwasser.",
+      "reference": "The basis for the plans is the need for protection against expected floods, which statistically occurs every 100 years, according to the German Weather Service.",
+      "hypothesis": "The planning is based on protection against flooding that, according to the German Weather Service, can be expected statistically every 100 years.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 1157,
+          "hypothesis": "The planning is based on protection against flooding that, according to the German Weather Service, can be expected statistically every 100 years.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 227,
+            "completion_tokens": 333,
+            "total_tokens": 560,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 306
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 227,
+        "completion_tokens": 333,
+        "total_tokens": 560,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 306
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1513,
+      "source": "In Firmen haben häufig Administratoren die Möglichkeit, elektronische Post mitzulesen.",
+      "reference": "Within companies, administrators are often able to read electronic mail that is sent.",
+      "hypothesis": "In companies, administrators often have the ability to read electronic mail.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 1555,
+          "hypothesis": "In companies, administrators often have the ability to read electronic mail.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 61,
+            "completion_tokens": 265,
+            "total_tokens": 326,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 250
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 61,
+        "completion_tokens": 265,
+        "total_tokens": 326,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 250
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1566,
+      "source": "Dafür feiert der A-Jugendliche Joost Windßuß, der mit Doppelspielrecht beim A-Jugend-Bundesligisten HC Bremen aktiv ist, sein Saisondebüt.",
+      "reference": "Thus, A-Youth player Joost Windßuß, who plays an active part for A-Youth League team HC Bremen, will be celebrating his season début.",
+      "hypothesis": "Therefore, the A-youth player Joost Windßuß, who is active with a double playing license at the A-youth Bundesliga club HC Bremen, celebrates his season debut.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 1608,
+          "hypothesis": "Therefore, the A-youth player Joost Windßuß, who is active with a double playing license at the A-youth Bundesliga club HC Bremen, celebrates his season debut.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 86,
+            "completion_tokens": 322,
+            "total_tokens": 408,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 283
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 86,
+        "completion_tokens": 322,
+        "total_tokens": 408,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 283
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1620,
+      "source": "Mit Burfien hat die Landeskirche erstmals einen Pastor auf einer vollen Stelle beauftragt, junge Leute für das Theologiestudium zu begeistern.",
+      "reference": "With Burfien, the regional church has for first time commissioned a minister to work full time, endeavouring to inspire young people to study theology.",
+      "hypothesis": "With Burfien, the national church has for the first time appointed a pastor to a full-time position, inspiring young people to pursue theological studies.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 1662,
+          "hypothesis": "With Burfien, the national church has for the first time appointed a pastor to a full-time position, inspiring young people to pursue theological studies.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 86,
+            "completion_tokens": 33,
+            "total_tokens": 119,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        },
+        {
+          "attempt": 1,
+          "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "to_model": "poolside/laguna-xs-2.1",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 86,
+        "completion_tokens": 33,
+        "total_tokens": 119,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1649,
+      "source": "Scott Alderson, 25, und seine Freundin Becky Hall, 20, denen der Hund gehört, kamen zum Steinbruch Flappit in Denholme, West Yorkshire, um Ruby wieder in Empfang zu nehmen und sich bei den Feuerwehrleuten des West Yorkshire Fire and Rescue Service zu bedanken.",
+      "reference": "Her owners Scott Alderson, 25, and his girlfriend Becky Hall, 20, were at Flappit Quarry in Denholme, West Yorkshire, to be reunited with Ruby and have thanked West Yorkshire Fire and Rescue Service.",
+      "hypothesis": "Scott Alderson, 25, and his girlfriend Becky Hall, 20, to whom the dog belongs, came to Flappit Quarry in Denholme, West Yorkshire, to pick Ruby up again and thank the firefighters of the West Yorkshire Fire and Rescue Service.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 1691,
+          "hypothesis": "Scott Alderson, 25, and his girlfriend Becky Hall, 20, to whom the dog belongs, came to Flappit Quarry in Denholme, West Yorkshire, to pick Ruby up again and thank the firefighters of the West Yorkshire Fire and Rescue Service.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 263,
+            "completion_tokens": 350,
+            "total_tokens": 613,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 295
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 263,
+        "completion_tokens": 350,
+        "total_tokens": 613,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 295
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1786,
+      "source": "Zwischen den frühen 1970ern, als die Boeing 747 die moderne Langstreckenreise definierte, und dem Ende des Jahrhunderts hat das Gewicht des männlichen Durchschnittsamerikaners zwischen 40 und 49 Jahren um zehn Prozent zugenommen, so die Daten des US-Gesundheitsministeriums.",
+      "reference": "Between the early 1970s, when the Boeing 747 jumbo defined modern long-haul travel, and the turn of the century, the weight of the average American 40- to 49-year-old male increased by 10 per cent, according to U.S. Health Department Data.",
+      "hypothesis": "Between the early 1970s, when the Boeing 747 defined modern long‑haul travel, and the end of the century, the weight of the average American male aged 40 to 49 increased by ten percent, according to data from the US Department of Health.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 1828,
+          "hypothesis": "Between the early 1970s, when the Boeing 747 defined modern long‑haul travel, and the end of the century, the weight of the average American male aged 40 to 49 increased by ten percent, according to data from the US Department of Health.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 113,
+            "completion_tokens": 289,
+            "total_tokens": 402,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 226
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 113,
+        "completion_tokens": 289,
+        "total_tokens": 402,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 226
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1787,
+      "source": "Der Taillenumfang des männlichen Durchschnittsamerikaners im 21. Jahrhundert beträgt laut US-amerikanischen Gesundheitsstatistiken 100,8 cm.",
+      "reference": "The waist of the average 21st-century American male is 39.7 inches, according to U.S. health statistics.",
+      "hypothesis": "The waist circumference of an average American man in the 21st century is 100.8 cm according to American health statistics.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 1829,
+          "hypothesis": "The waist circumference of an average American man in the 21st century is 100.8 cm according to American health statistics.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 94,
+            "completion_tokens": 30,
+            "total_tokens": 124,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        },
+        {
+          "attempt": 1,
+          "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "to_model": "poolside/laguna-xs-2.1",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 94,
+        "completion_tokens": 30,
+        "total_tokens": 124,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1849,
+      "source": "Die Regierung denkt im Rahmen erweiterter Maßnahmen über einen „Echtheitstest“ für ausländische Arbeitnehmer mit 457-Visum nach.",
+      "reference": "A \"genuineness\" test for foreign workers on 457 visas is being considered by the government as it contemplates expanding a crackdown.",
+      "hypothesis": "The government is considering a “genuineness test” for foreign workers with a 457 visa as part of expanded measures.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 1891,
+          "hypothesis": "The government is considering a “genuineness test” for foreign workers with a 457 visa as part of expanded measures.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 77,
+            "completion_tokens": 433,
+            "total_tokens": 510,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 403
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 77,
+        "completion_tokens": 433,
+        "total_tokens": 510,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 403
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 1988,
+      "source": "1. November, den die in Den Haag ansässige Organisation Damaskus gesetzt hatte, um alle Einrichtungen zur Herstellung von Chemiewaffen zu zerstören oder „inoperabel“ zu machen, einschließlich aller Maschinen für das Mischen von Chemikalien zu Giftgas und das Befüllen von Munition.",
+      "reference": "1 deadline set by The Hague-based organization for Damascus to destroy or \"render inoperable\" all chemical weapon production facilities and machinery for mixing chemicals into poison gas and filling munitions.",
+      "hypothesis": "November 1, which the organization Damascus, based in The Hague, had set as the deadline to destroy or render “inoperable” all chemical weapons production facilities, including all machines for mixing chemicals into poison gas and filling munitions.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 2030,
+          "hypothesis": "November 1, which the organization Damascus, based in The Hague, had set as the deadline to destroy or render “inoperable” all chemical weapons production facilities, including all machines for mixing chemicals into poison gas and filling munitions.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 269,
+            "completion_tokens": 594,
+            "total_tokens": 863,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 544
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 594,
+        "total_tokens": 863,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 544
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2105,
+      "source": "Diese Erkenntnis, die sich bei Unternehmen aller Größen und führenden Konzernen findet, zeigt, dass die Wirtschaft auf eine „sinnvolle Veränderung“ drängt, die das Heft des Handelns wieder nach Großbritannien bringt.",
+      "reference": "This finding, which was reflected across the sizes and major business groups, shows that business is pushing for a \"meaningful change\" that brings powers back to the UK.",
+      "hypothesis": "This insight, found in companies of all sizes and leading corporations, shows that the economy is calling for a “meaningful change” that will bring the center of commerce back to Great Britain.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 2147,
+          "hypothesis": "This insight, found in companies of all sizes and leading corporations, shows that the economy is calling for a “meaningful change” that will bring the center of commerce back to Great Britain.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 251,
+            "completion_tokens": 354,
+            "total_tokens": 605,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 313
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 251,
+        "completion_tokens": 354,
+        "total_tokens": 605,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 313
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2166,
+      "source": "Auf die Frage, ob er gerne in das Amt des Premierministers zurückkehren würde, wurde Blair vom Evening Standard aus London mit den Worten zitiert: „Ja, sicher, aber es ist unwahrscheinlich, dass das passiert, also ...“",
+      "reference": "Asked if he would return to the post of prime minister, Mr Blair was quoted by London's Evening Standard as saying: \"Yes, sure, but it's not likely to happen is it, so...\"",
+      "hypothesis": "When asked if he would like to return to the office of Prime Minister, Blair was quoted by the London Evening Standard as saying: \"Yes, certainly, but it is unlikely that will happen, so...\"",
+      "selected_attempt": 2,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 2208,
+          "hypothesis": "Asked whether he would like to return to the office of prime minister, Blair was quoted by the London Evening Standard as saying: “Yes, sure, but it is unlikely that that will happen, so …”",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 93,
+            "completion_tokens": 244,
+            "total_tokens": 337,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 199
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 2209,
+          "hypothesis": "When asked if he would like to return to the office of Prime Minister, Blair was quoted by the London Evening Standard as saying: \"Yes, certainly, but it is unlikely that will happen, so...\"",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 114,
+            "completion_tokens": 287,
+            "total_tokens": 401,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 244
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 114,
+        "completion_tokens": 287,
+        "total_tokens": 401,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 244
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2196,
+      "source": "„Das Redaktionsmanagement des Neuen Express war ungeordnet“, gab die Regulierungsbehörde in einer Erklärung bekannt.",
+      "reference": "\"New Express's editorial management was disordered,\" the regulator said in a statement.",
+      "hypothesis": "“The editorial management of the Neuer Express was disorderly,” the regulatory authority announced in a statement.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 2238,
+          "hypothesis": "“The editorial management of the Neuer Express was disorderly,” the regulatory authority announced in a statement.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 69,
+            "completion_tokens": 286,
+            "total_tokens": 355,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 264
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 69,
+        "completion_tokens": 286,
+        "total_tokens": 355,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 264
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2333,
+      "source": "Cook sagte: „Nach den Erhöhungen bei der Stempelsteuer auf hochpreisige Wohnungen und der Einführung der damit verbundenen Gesetzgebung gegen ein Umgehen kann man schwerlich behaupten, hochwertige Immobilien seien zu niedrig besteuert, ungeachtet der Auswirkungen des veralteten Gemeindesteuersystems.“",
+      "reference": "Mr Cook said: \"Following increases in stamp duty of high value homes and the introduction of associated anti-avoidance legislation, it is very difficult to argue that high value property is under-taxed irrespective of the effect of the out-dated council tax system.\"",
+      "hypothesis": "Cook said: \"Following the increases in stamp duty on high-priced housing and the introduction of the associated legislation to prevent circumvention, it is difficult to claim that high-end properties are taxed too lightly, regardless of the effects of the outdated local tax system.\"",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 2375,
+          "hypothesis": "Cook said: \"Following the increases in stamp duty on high-priced housing and the introduction of the associated legislation to prevent circumvention, it is difficult to claim that high-end properties are taxed too lightly, regardless of the effects of the outdated local tax system.\"",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 323,
+            "total_tokens": 601,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 270
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 278,
+        "completion_tokens": 323,
+        "total_tokens": 601,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 270
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2410,
+      "source": "Es heißt „The Audacity to Win“ (Mut zu gewinnen) und schildert die Memoiren Barack Obamas zur Präsidentschaftswahl 2008.",
+      "reference": "It's called \"The Audacity to Win,\" and it's a memoir of Barack Obama's 2008 presidential campaign.",
+      "hypothesis": "It's called \"The Audacity to Win\" (The Audacity to Win) and recounts Barack Obama's memoirs about the 2008 presidential election.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 2452,
+          "hypothesis": "It's called \"The Audacity to Win\" (The Audacity to Win) and recounts Barack Obama's memoirs about the 2008 presidential election.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 82,
+            "completion_tokens": 34,
+            "total_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        },
+        {
+          "attempt": 1,
+          "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "to_model": "poolside/laguna-xs-2.1",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 82,
+        "completion_tokens": 34,
+        "total_tokens": 116,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2483,
+      "source": "Die Nachricht kam am selben Tag heraus, als Credit Suisse bekannt gab, sie habe diese Woche einem Händler ihres London Exchange Traded Funds-Büros gekündigt, nachdem er Ende letzten Jahres einen Verlust von knapp sechs Millionen Dollar verursacht hatte.",
+      "reference": "The news came on the same day as Credit Suisse announced it had dismissed a trader at its London exchange traded funds desk this week after he had caused a nearly $6m loss late last year.",
+      "hypothesis": "The news came out the same day as Credit Suisse announced it had terminated a dealer from its London Exchange Traded Funds office this week after he had caused a loss of nearly six million dollars at the end of last year.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 2525,
+          "hypothesis": "The news came out the same day as Credit Suisse announced it had terminated a dealer from its London Exchange Traded Funds office this week after he had caused a loss of nearly six million dollars at the end of last year.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 117,
+            "completion_tokens": 46,
+            "total_tokens": 163,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        },
+        {
+          "attempt": 1,
+          "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "to_model": "poolside/laguna-xs-2.1",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 117,
+        "completion_tokens": 46,
+        "total_tokens": 163,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2750,
+      "source": "Das teilt Ulrich Knobel vom veranstaltenden Sportverein Illmensee mit.",
+      "reference": "This was announced by Ulrich Knobel of the organising Illmensee Sports Club.",
+      "hypothesis": "This is what Ulrich Knobel from the organizing sports club Illmensee reports.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 2792,
+          "hypothesis": "This is what Ulrich Knobel from the organizing sports club Illmensee reports.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 217,
+            "completion_tokens": 139,
+            "total_tokens": 356,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 120
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 217,
+        "completion_tokens": 139,
+        "total_tokens": 356,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 120
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2751,
+      "source": "Unter den Teilnehmern waren, insbesondere auf der Kurzdistanz über 15 Kilometer und 300 Höhenmeter, auch zahlreiche Jedermannsradler, die ihr Hobby einmal in Wettkampfatmosphäre ausüben wollten.",
+      "reference": "Among the participants there were also numerous amateur cyclists who wanted the chance to practice their hobby in a competitive environment, in particular over the short distance of 15 kilometres with a 300 metre climb.",
+      "hypothesis": "Among the participants were, especially in the short distance of over 15 kilometers and 300 meters of elevation gain, numerous recreational cyclists who wanted to try their hobby once in a competitive atmosphere.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 2793,
+          "hypothesis": "Among the participants were, especially in the short distance of over 15 kilometers and 300 meters of elevation gain, numerous recreational cyclists who wanted to try their hobby once in a competitive atmosphere.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 111,
+            "completion_tokens": 43,
+            "total_tokens": 154,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        },
+        {
+          "attempt": 1,
+          "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "to_model": "poolside/laguna-xs-2.1",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 111,
+        "completion_tokens": 43,
+        "total_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2786,
+      "source": "Wir hätten ihn aus Kamerun herausgebracht, wenn wir das Geld gehabt hätten.",
+      "reference": "We would have taken him out of Cameroon if we had the money.",
+      "hypothesis": "We would have brought him out of Cameroon if we had had the money.",
+      "selected_attempt": 3,
+      "quality_issues": [
+        "adjacent duplication"
+      ],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 2828,
+          "hypothesis": "We would have gotten him out of Cameroon if we had had the money.",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 59,
+            "completion_tokens": 175,
+            "total_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 158
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 2829,
+          "hypothesis": "We would have brought him out of Cameroon if we had had the money.",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 91,
+            "completion_tokens": 18,
+            "total_tokens": 109,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 3,
+          "model": "poolside/laguna-xs-2.1",
+          "seed": 2830,
+          "hypothesis": "We would have brought him out of Cameroon if we had had the money.",
+          "issues": [
+            "adjacent duplication"
+          ],
+          "usage": {
+            "prompt_tokens": 91,
+            "completion_tokens": 18,
+            "total_tokens": 109,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        },
+        {
+          "attempt": 2,
+          "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "to_model": "poolside/laguna-xs-2.1",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 91,
+        "completion_tokens": 18,
+        "total_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2863,
+      "source": "Treffpunkt für seine Führungen ist das Service-Center von Köln-Tourismus direkt am Dom.",
+      "reference": "The meeting point for his tours is the Cologne Tourism Service Centre, right at the cathedral.",
+      "hypothesis": "The meeting point for his tours is the Köln-Tourismus Service Center directly at the Cathedral.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "seed": 2905,
+          "hypothesis": "The meeting point for his tours is the Köln-Tourismus Service Center directly at the Cathedral.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 64,
+            "completion_tokens": 191,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 170
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 1,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 64,
+        "completion_tokens": 191,
+        "total_tokens": 255,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 170
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "dataset_index": 2996,
+      "source": "Sie ist die Tochter von Peter Tunks, einem ehemaligen Spieler der australischen Rubgy-Liga, der sich an das Außenministerium in Canberra mit der Bitte um Hilfe für seine Tochter gewandt hat.",
+      "reference": "She is the daughter of former Australian league player Peter Tunks, who has appealed to the Department of Foreign Affairs in Canberra to assist his daughter.",
+      "hypothesis": "She is the daughter of Peter Tunks, a former Australian Rugby League player who approached the Department of Foreign Affairs in Canberra seeking help for his daughter.",
+      "selected_attempt": 1,
+      "quality_issues": [],
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "minimaxai/minimax-m3.1-flash",
+          "seed": 3038,
+          "hypothesis": "She is the daughter of Peter Tunks, a former Australian Rugby League player who approached the Department of Foreign Affairs in Canberra seeking help for his daughter.",
+          "issues": [],
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 193,
+            "total_tokens": 436,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 160
+            },
+            "finish_reason": "stop",
+            "model": "minimaxai/minimax-m3.1-flash",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 243,
+        "completion_tokens": 193,
+        "total_tokens": 436,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 160
+        },
+        "finish_reason": "stop",
+        "model": "minimaxai/minimax-m3.1-flash",
+        "provider": null
+      },
+      "cost": 0.0
+    }
+  ]
+}

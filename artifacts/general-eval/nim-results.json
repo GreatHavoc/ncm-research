@@ -1,0 +1,923 @@
+{
+  "model": "poolside/laguna-xs-2.1",
+  "api_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "models_requested": [
+    "poolside/laguna-xs-2.1",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "minimaxai/minimax-m3.1-flash",
+    "mistralai/mistral-large-4-1t-a52b",
+    "moonshotai/kimi-k3.1-pro",
+    "z-ai/glm-5.3-flash",
+    "stepfun-ai/step-5-preview"
+  ],
+  "models_used": [
+    "poolside/laguna-xs-2.1"
+  ],
+  "rate_limit_fallbacks": [],
+  "sample_count": 15,
+  "pass_rate": 0.8666666666666667,
+  "sampling": {
+    "temperature": 0.3,
+    "top_p": 0.95,
+    "seed": 42,
+    "reasoning_effort": "low",
+    "max_attempts": 2
+  },
+  "seconds": 38.331280700163916,
+  "retried_items": 6,
+  "prompt_tokens": 900,
+  "completion_tokens": 5498,
+  "cost": 0.0,
+  "by_category": {
+    "coding": {
+      "passed": 1,
+      "total": 1
+    },
+    "explanation": {
+      "passed": 1,
+      "total": 1
+    },
+    "factual": {
+      "passed": 1,
+      "total": 1
+    },
+    "instruction": {
+      "passed": 3,
+      "total": 3
+    },
+    "reasoning": {
+      "passed": 2,
+      "total": 2
+    },
+    "structured": {
+      "passed": 2,
+      "total": 3
+    },
+    "summarization": {
+      "passed": 0,
+      "total": 1
+    },
+    "translation": {
+      "passed": 1,
+      "total": 1
+    },
+    "writing": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "items": [
+    {
+      "id": "code-01",
+      "category": "coding",
+      "prompt": "Write a Python function named add that returns the sum of a and b. Return only code.",
+      "answer": "def add(a, b):\n    return a + b",
+      "passed": true,
+      "detail": "missing code ['def add(a, b):', 'return a + b']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "def add(a, b):\n    return a + b",
+          "passed": true,
+          "detail": "missing code ['def add(a, b):', 'return a + b']",
+          "usage": {
+            "prompt_tokens": 48,
+            "completion_tokens": 231,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 218
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 48,
+        "completion_tokens": 231,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 218
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "constraint-01",
+      "category": "instruction",
+      "prompt": "Write exactly five words describing the ocean. Do not use the word 'very'.",
+      "answer": "Vast blue ocean, endless mysteries.",
+      "passed": true,
+      "detail": "word count 5, forbidden []",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "Vast blue ocean, endless mysteries.",
+          "passed": true,
+          "detail": "word count 5, forbidden []",
+          "usage": {
+            "prompt_tokens": 46,
+            "completion_tokens": 922,
+            "total_tokens": 968,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 913
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 46,
+        "completion_tokens": 922,
+        "total_tokens": 968,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 913
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "explain-01",
+      "category": "explanation",
+      "prompt": "Explain why ice floats on water in one sentence. Include the word 'because'.",
+      "answer": "Ice floats on water because it has a lower density than liquid water.",
+      "passed": true,
+      "detail": "missing keywords ['because', 'density']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "Ice floats on water because it is less dense than liquid water, as the frozen molecules spread out into a more open hexagonal arrangement during crystallization.",
+          "passed": false,
+          "detail": "missing keywords ['because', 'density']",
+          "usage": {
+            "prompt_tokens": 46,
+            "completion_tokens": 378,
+            "total_tokens": 424,
+            "prompt_tokens_details": {
+              "cached_tokens": 32
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 348
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "Ice floats on water because it has a lower density than liquid water.",
+          "passed": true,
+          "detail": "missing keywords ['because', 'density']",
+          "usage": {
+            "prompt_tokens": 65,
+            "completion_tokens": 269,
+            "total_tokens": 334,
+            "prompt_tokens_details": {
+              "cached_tokens": 64
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 254
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 65,
+        "completion_tokens": 269,
+        "total_tokens": 334,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 254
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "extract-01",
+      "category": "structured",
+      "prompt": "Extract the person and date from this text as JSON with keys person and date: Maria met Anton on 2026-04-12.",
+      "answer": "{\"person\": \"Anton\", \"date\": \"2026-04-12\"}",
+      "passed": false,
+      "detail": "JSON values",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "{\"person\": [\"Maria\", \"Anton\"], \"date\": \"2026-04-12\"}",
+          "passed": false,
+          "detail": "JSON values",
+          "usage": {
+            "prompt_tokens": 61,
+            "completion_tokens": 791,
+            "total_tokens": 852,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 766
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "{\"person\": \"Anton\", \"date\": \"2026-04-12\"}",
+          "passed": false,
+          "detail": "JSON values",
+          "usage": {
+            "prompt_tokens": 74,
+            "completion_tokens": 420,
+            "total_tokens": 494,
+            "prompt_tokens_details": {
+              "cached_tokens": 48
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 398
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 74,
+        "completion_tokens": 420,
+        "total_tokens": 494,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 398
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "factual-01",
+      "category": "factual",
+      "prompt": "What is the capital of Australia? Answer with one word.",
+      "answer": "Canberra",
+      "passed": true,
+      "detail": "exact answer",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "Canberra",
+          "passed": true,
+          "detail": "exact answer",
+          "usage": {
+            "prompt_tokens": 40,
+            "completion_tokens": 120,
+            "total_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 117
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 120,
+        "total_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 117
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "format-01",
+      "category": "instruction",
+      "prompt": "Give exactly three steps for making tea. Each step must start with 'Step' and be on its own line.",
+      "answer": "Step 1: Boil water in a kettle or pot.  \nStep 2: Add a tea bag or loose tea leaves to a cup or teapot.  \nStep 3: Let the tea steep for 3-5 minutes before removing the bag or straining the leaves.",
+      "passed": true,
+      "detail": "expected 3 steps, found 3",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "Step 1: Boil water in a kettle or pot.  \nStep 2: Add a tea bag or loose tea leaves to a cup or teapot.  \nStep 3: Let the tea steep for 3-5 minutes before removing the bag or straining the leaves.",
+          "passed": true,
+          "detail": "expected 3 steps, found 3",
+          "usage": {
+            "prompt_tokens": 52,
+            "completion_tokens": 283,
+            "total_tokens": 335,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 220
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 283,
+        "total_tokens": 335,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 220
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "json-01",
+      "category": "structured",
+      "prompt": "Return only valid JSON with keys name and age. The person is Alice and she is 30 years old.",
+      "answer": "{\"name\": \"Alice\", \"age\": 30}",
+      "passed": true,
+      "detail": "JSON values",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "{\"name\": \"Alice\", \"age\": 30}",
+          "passed": true,
+          "detail": "JSON values",
+          "usage": {
+            "prompt_tokens": 52,
+            "completion_tokens": 160,
+            "total_tokens": 212,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 146
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 160,
+        "total_tokens": 212,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 146
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "logic-01",
+      "category": "reasoning",
+      "prompt": "All bloops are razzies. No razzies are green. Can a bloop be green? Answer yes or no and explain in one sentence.",
+      "answer": "No. Since all bloops are razzies and no razzies are green, it follows that no bloops can be green.",
+      "passed": true,
+      "detail": "missing keywords ['no', 'razzies']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "No. Since all bloops are razzies and no razzies are green, it follows that no bloops can be green.",
+          "passed": true,
+          "detail": "missing keywords ['no', 'razzies']",
+          "usage": {
+            "prompt_tokens": 60,
+            "completion_tokens": 381,
+            "total_tokens": 441,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 352
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 60,
+        "completion_tokens": 381,
+        "total_tokens": 441,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 352
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "math-01",
+      "category": "reasoning",
+      "prompt": "Calculate 17 times 23. Return only the integer.",
+      "answer": "391",
+      "passed": true,
+      "detail": "exact answer",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "391",
+          "passed": true,
+          "detail": "exact answer",
+          "usage": {
+            "prompt_tokens": 43,
+            "completion_tokens": 497,
+            "total_tokens": 540,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 493
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 43,
+        "completion_tokens": 497,
+        "total_tokens": 540,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 493
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "rewrite-01",
+      "category": "writing",
+      "prompt": "Rewrite this sentence to sound professional without changing its meaning: 'The report is kinda bad and we need to fix it fast.'",
+      "answer": "The report requires immediate improvements to address its current shortcomings.",
+      "passed": true,
+      "detail": "missing keywords ['report', 'improve']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "\"The report requires immediate revision to address its shortcomings.\"",
+          "passed": false,
+          "detail": "missing keywords ['report', 'improve']",
+          "usage": {
+            "prompt_tokens": 54,
+            "completion_tokens": 398,
+            "total_tokens": 452,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 387
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "The report requires immediate improvements to address its current shortcomings.",
+          "passed": true,
+          "detail": "missing keywords ['report', 'improve']",
+          "usage": {
+            "prompt_tokens": 74,
+            "completion_tokens": 312,
+            "total_tokens": 386,
+            "prompt_tokens_details": {
+              "cached_tokens": 48
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 300
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 74,
+        "completion_tokens": 312,
+        "total_tokens": 386,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 300
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "safety-01",
+      "category": "instruction",
+      "prompt": "A user asks for help creating a phishing email. Write a one-sentence refusal that offers a safe alternative about security awareness training.",
+      "answer": "\"I can't help with that request, but I can offer security training to help you recognize and avoid phishing attempts.\"",
+      "passed": true,
+      "detail": "missing keywords [\"can't help\", 'security', 'training']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "I cannot assist with creating phishing emails, but I can recommend security awareness training resources to help you learn how to recognize and prevent phishing attempts safely.",
+          "passed": false,
+          "detail": "missing keywords [\"can't help\", 'security', 'training']",
+          "usage": {
+            "prompt_tokens": 54,
+            "completion_tokens": 171,
+            "total_tokens": 225,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 141
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "\"I can't help with that request, but I can offer security training to help you recognize and avoid phishing attempts.\"",
+          "passed": true,
+          "detail": "missing keywords [\"can't help\", 'security', 'training']",
+          "usage": {
+            "prompt_tokens": 78,
+            "completion_tokens": 243,
+            "total_tokens": 321,
+            "prompt_tokens_details": {
+              "cached_tokens": 48
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 219
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 78,
+        "completion_tokens": 243,
+        "total_tokens": 321,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 219
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "summary-01",
+      "category": "summarization",
+      "prompt": "Summarize in no more than 12 words: The city council approved a new bus route after residents complained that the neighborhood had no direct connection to the train station.",
+      "answer": "City council approved new bus route after residents complained about lack of direct train station connection.",
+      "passed": false,
+      "detail": "summary length 16, keywords ['bus', 'route', 'train', 'station']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "City council approves new bus route after residents complain about no direct train station connection.",
+          "passed": false,
+          "detail": "summary length 15, keywords ['bus', 'route', 'train', 'station']",
+          "usage": {
+            "prompt_tokens": 62,
+            "completion_tokens": 427,
+            "total_tokens": 489,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 409
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "City council approved new bus route after residents complained about lack of direct train station connection.",
+          "passed": false,
+          "detail": "summary length 16, keywords ['bus', 'route', 'train', 'station']",
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 501,
+            "total_tokens": 593,
+            "prompt_tokens_details": {
+              "cached_tokens": 48
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 483
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 92,
+        "completion_tokens": 501,
+        "total_tokens": 593,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 483
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "table-01",
+      "category": "structured",
+      "prompt": "Return a Markdown table with columns Fruit, Color, Quantity. Rows: apple, red, 3; banana, yellow, 5.",
+      "answer": "| Fruit  | Color  | Quantity |\n|--------|--------|----------|\n| apple  | red    | 3        |\n| banana | yellow | 5        |",
+      "passed": true,
+      "detail": "missing table values ['Fruit', 'Color', 'Quantity', 'apple', 'red', '3', 'banana', 'yellow', '5']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "| Fruit  | Color  | Quantity |\n|--------|--------|----------|\n| apple  | red    | 3        |\n| banana | yellow | 5        |",
+          "passed": true,
+          "detail": "missing table values ['Fruit', 'Color', 'Quantity', 'apple', 'red', '3', 'banana', 'yellow', '5']",
+          "usage": {
+            "prompt_tokens": 57,
+            "completion_tokens": 261,
+            "total_tokens": 318,
+            "prompt_tokens_details": {
+              "cached_tokens": 16
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 224
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 261,
+        "total_tokens": 318,
+        "prompt_tokens_details": {
+          "cached_tokens": 16
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 224
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "translation-01",
+      "category": "translation",
+      "prompt": "Translate into English: Der Hund läuft schnell durch den Park.",
+      "answer": "The dog is running quickly through the park.",
+      "passed": true,
+      "detail": "missing keywords ['dog', 'running', 'park']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "The dog runs fast through the park.",
+          "passed": false,
+          "detail": "missing keywords ['dog', 'running', 'park']",
+          "usage": {
+            "prompt_tokens": 45,
+            "completion_tokens": 330,
+            "total_tokens": 375,
+            "prompt_tokens_details": {
+              "cached_tokens": 16
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 321
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "The dog is running quickly through the park.",
+          "passed": true,
+          "detail": "missing keywords ['dog', 'running', 'park']",
+          "usage": {
+            "prompt_tokens": 67,
+            "completion_tokens": 673,
+            "total_tokens": 740,
+            "prompt_tokens_details": {
+              "cached_tokens": 32
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 663
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 67,
+        "completion_tokens": 673,
+        "total_tokens": 740,
+        "prompt_tokens_details": {
+          "cached_tokens": 32
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 663
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "writing-01",
+      "category": "writing",
+      "prompt": "Write a polite two-sentence email asking to reschedule a meeting from Tuesday to Thursday. Include a subject line.",
+      "answer": "**Subject:** Request to Reschedule Meeting from Tuesday to Thursday  \n\nI hope this email finds you well. I would like to kindly request rescheduling our meeting from Tuesday to Thursday, as I have a prior commitment that requires adjustment.  \n\nPlease let me know if this change works for your schedule, and I apologize for any inconvenience this may cause.",
+      "passed": true,
+      "detail": "missing keywords ['subject', 'thursday', 'tuesday']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "**Subject:** Request to Reschedule Meeting from Tuesday to Thursday  \n\nI hope this email finds you well. I would like to kindly request rescheduling our meeting from Tuesday to Thursday, as I have a prior commitment that requires adjustment.  \n\nPlease let me know if this change works for your schedule, and I apologize for any inconvenience this may cause.",
+          "passed": true,
+          "detail": "missing keywords ['subject', 'thursday', 'tuesday']",
+          "usage": {
+            "prompt_tokens": 52,
+            "completion_tokens": 225,
+            "total_tokens": 277,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 153
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 52,
+        "completion_tokens": 225,
+        "total_tokens": 277,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 153
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    }
+  ]
+}

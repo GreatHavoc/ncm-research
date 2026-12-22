@@ -1,0 +1,19 @@
+{
+  "task": "WMT14 German-English",
+  "checkpoint": "Stanford Hazy Research released WMT14 NCM",
+  "device": "cpu",
+  "seed": 42,
+  "sample_count": 500,
+  "batch_size": 16,
+  "temperature": 1.0,
+  "top_k": 1,
+  "soft_decisions": true,
+  "generator_parameters": 119963904,
+  "tokenizer_parameters": 144002816,
+  "generation_seconds": 156.2360992000904,
+  "bleu": 25.021258939070293,
+  "bleu_summary": "BLEU = 25.02 59.9/32.4/19.1/11.3 (BP = 0.984 ratio = 0.985 hyp_len = 10847 ref_len = 11017)",
+  "chrf": 53.22281724586517,
+  "paper_full_test_bleu": 25.2,
+  "subset_minus_paper_bleu": -0.1787410609297062
+}

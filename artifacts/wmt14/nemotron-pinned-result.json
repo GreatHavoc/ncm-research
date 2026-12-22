@@ -1,0 +1,32 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "sample_count": 500,
+  "metrics": {
+    "bleu": 36.236400978976015,
+    "chrf": 62.812078623191724,
+    "comet": 0.8737939404249191,
+    "audited_numeric_consistency": 1.0,
+    "per_org_consistency": 0.6,
+    "audited_pathological_duplication_rate": 0.0,
+    "empty_outputs": 0,
+    "truncated_outputs": 0
+  },
+  "gates": {
+    "bleu_at_least_32": true,
+    "chrf_at_least_58": true,
+    "comet_at_least_0_850": true,
+    "audited_numeric_at_least_95_percent": true,
+    "entity_at_least_58_percent": true,
+    "pathological_duplication_at_most_1_percent": true,
+    "zero_empty_outputs": true,
+    "zero_truncated_outputs": true,
+    "single_model_no_fallback": true
+  },
+  "passed": true,
+  "evidence": {
+    "outputs": "artifacts/wmt14/nim-nemotron-pinned-500.json",
+    "comet": "artifacts/wmt14/comet-nemotron-pinned.json",
+    "consistency": "artifacts/wmt14/consistency-nemotron-pinned.json",
+    "audit": "artifacts/wmt14/nemotron-pinned-quality-audit.json"
+  }
+}

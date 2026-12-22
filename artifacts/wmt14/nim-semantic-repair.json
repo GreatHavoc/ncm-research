@@ -1,0 +1,32 @@
+{
+  "47": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "hypothesis": "They are currently examining how they can switch over the next ten years to a system in which drivers pay per mile driven.",
+    "usage": {
+      "prompt_tokens": 75,
+      "completion_tokens": 327,
+      "total_tokens": 402,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 301
+      }
+    }
+  },
+  "102": {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "hypothesis": "\"There is no reason for an operation if an aspirin also suffices,\" explains Randy Rentschler, the Head of Legislation and Public Affairs of the Commission.",
+    "usage": {
+      "prompt_tokens": 83,
+      "completion_tokens": 297,
+      "total_tokens": 380,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 262
+      }
+    }
+  }
+}

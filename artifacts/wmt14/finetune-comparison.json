@@ -1,0 +1,94 @@
+{
+  "sample_count": 500,
+  "test_pairs_used_for_training": false,
+  "systems": {
+    "original_ncm": {
+      "bleu": 25.021258939070293,
+      "chrf": 53.22281724586517,
+      "comet": 0.7529930225014687,
+      "numeric_consistency": 0.8541666666666666,
+      "per_org_consistency": 0.46865671641791046,
+      "adjacent_duplication_rate": 0.274,
+      "generation_seconds": 156.2360992000904,
+      "device": "cpu",
+      "evidence": {
+        "evaluation": "artifacts\\wmt14\\evaluation-500.json",
+        "comet": "artifacts/wmt14/comet.json",
+        "consistency": "artifacts/wmt14/consistency.json"
+      }
+    },
+    "finetuned_v1": {
+      "bleu": 24.46752339375198,
+      "chrf": 52.172240516610024,
+      "comet": 0.7345486543178559,
+      "numeric_consistency": 0.875,
+      "per_org_consistency": 0.45671641791044776,
+      "adjacent_duplication_rate": 0.278,
+      "generation_seconds": 9.20387580001261,
+      "device": "cuda",
+      "evidence": {
+        "evaluation": "artifacts\\wmt14\\evaluation-500-finetuned.json",
+        "comet": "artifacts\\wmt14\\comet-finetuned.json",
+        "consistency": "artifacts\\wmt14\\consistency-finetuned.json"
+      },
+      "training_seconds": 426.0064275000477,
+      "training_steps": 500,
+      "peak_gpu_gb": 3.096717312
+    },
+    "finetuned_v2": {
+      "bleu": 25.48981855692591,
+      "chrf": 53.28496143584173,
+      "comet": 0.7442653458416462,
+      "numeric_consistency": 0.8645833333333334,
+      "per_org_consistency": 0.4716417910447761,
+      "adjacent_duplication_rate": 0.306,
+      "generation_seconds": 9.206738600041717,
+      "device": "cuda",
+      "evidence": {
+        "evaluation": "artifacts\\wmt14\\evaluation-500-finetuned-v2.json",
+        "comet": "artifacts\\wmt14\\comet-finetuned-v2.json",
+        "consistency": "artifacts\\wmt14\\consistency-finetuned-v2.json"
+      },
+      "training_seconds": 128.16380100010429,
+      "training_steps": 150,
+      "peak_gpu_gb": 3.095816704
+    },
+    "nllb": {
+      "bleu": 32.48046846792401,
+      "chrf": 58.30963856331207,
+      "comet": 0.8425930786132813,
+      "numeric_consistency": 0.9270833333333334,
+      "per_org_consistency": 0.5791044776119403,
+      "adjacent_duplication_rate": 0.01,
+      "generation_seconds": 338.3819978000829,
+      "device": "cpu",
+      "evidence": {
+        "evaluation": "artifacts\\wmt14\\nllb-baseline.json",
+        "comet": "artifacts/wmt14/comet.json",
+        "consistency": "artifacts/wmt14/consistency.json"
+      }
+    }
+  },
+  "v2_minus_original_significance": {
+    "sample_count": 500,
+    "resamples": 1000,
+    "seed": 42,
+    "comparison": "v2 minus original NCM",
+    "metrics": {
+      "bleu": {
+        "point_delta": 0.46855961785561817,
+        "bootstrap_mean": 0.4756810499228549,
+        "ci_2_5_percent": -0.2820622665244983,
+        "ci_97_5_percent": 1.2340808518464357,
+        "probability_positive": 0.891
+      },
+      "chrf": {
+        "point_delta": 0.06214418997655713,
+        "bootstrap_mean": 0.07017768663759077,
+        "ci_2_5_percent": -0.433450261681088,
+        "ci_97_5_percent": 0.5435851346624361,
+        "probability_positive": 0.63
+      }
+    }
+  }
+}

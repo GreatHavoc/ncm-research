@@ -1,0 +1,20 @@
+{
+  "unit_tests_passed": 22,
+  "py_compile_passed": true,
+  "tokenizer_sha256": {
+    "original": "74f04176a3cd985e4142761bd7464ea6edb44dc0025c40302b5e45ea0d865702",
+    "v1": "74f04176a3cd985e4142761bd7464ea6edb44dc0025c40302b5e45ea0d865702",
+    "v2": "74f04176a3cd985e4142761bd7464ea6edb44dc0025c40302b5e45ea0d865702"
+  },
+  "reload_checks": {
+    "v1": {
+      "dataset_index_match": true,
+      "hypothesis_match": true
+    },
+    "v2": {
+      "dataset_index_match": true,
+      "hypothesis_match": true
+    }
+  },
+  "status_page_screenshot": "artifacts/ncm-index-2026-11-30.png"
+}

@@ -1,0 +1,13 @@
+torch>=2.2
+numpy>=1.26,<2
+regex
+omegaconf>=2.3
+hydra-core>=1.3
+transformers>=4.51,<5
+safetensors
+rouge_score
+sacrebleu
+sentencepiece
+spacy
+setuptools<81
+unbabel-comet @ git+https://github.com/Unbabel/COMET.git

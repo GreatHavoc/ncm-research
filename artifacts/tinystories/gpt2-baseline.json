@@ -1,0 +1,12 @@
+{
+  "model": "gpt2",
+  "prompt": "Once upon a time, there was a little girl named Lucy.",
+  "generation_seconds": 10.584902900038287,
+  "samples": [
+    {
+      "text": "Once upon a time, there was a little girl named Lucy. She was the same age as Lucy, the same age, the same age, and she was the same age, the same age, the same age, and she was the same age, and she was the same age, the same age, and she was the same age, the same age, and she was the same age, the same age, and she was the same age, and she was the same age, and she was the same age, and she was the same age, and she was the same age, and she was the same age, and she was the same age, and she was the same age, and",
+      "gpt2_perplexity": 1.8571140201738088,
+      "token_count": 141
+    }
+  ]
+}

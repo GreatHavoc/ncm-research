@@ -1,0 +1,25 @@
+[
+  {
+    "id": "summary-01",
+    "category": "summarization",
+    "prompt": "Summarize in no more than 12 words: The city council approved a new bus route after residents complained that the neighborhood had no direct connection to the train station.",
+    "check": "summary",
+    "expected": [
+      "bus",
+      "route",
+      "train",
+      "station"
+    ],
+    "max_words": 12
+  },
+  {
+    "id": "extract-01",
+    "category": "structured",
+    "prompt": "Extract the event organizer and date from this text as JSON with keys person and date: The organizer, Maria, met Anton on 2026-04-12.",
+    "check": "json",
+    "expected": {
+      "person": "Maria",
+      "date": "2026-04-12"
+    }
+  }
+]

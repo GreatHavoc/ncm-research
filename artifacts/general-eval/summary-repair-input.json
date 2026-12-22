@@ -1,0 +1,15 @@
+[
+  {
+    "id": "summary-01",
+    "category": "summarization",
+    "prompt": "Summarize in no more than 12 words: The city council approved a new bus route after residents complained that the neighborhood had no direct connection to the train station.",
+    "check": "summary",
+    "expected": [
+      "bus",
+      "route",
+      "train",
+      "station"
+    ],
+    "max_words": 12
+  }
+]

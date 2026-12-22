@@ -1,0 +1,22 @@
+{
+  "sample_count": 500,
+  "resamples": 1000,
+  "seed": 42,
+  "comparison": "v2 minus original NCM",
+  "metrics": {
+    "bleu": {
+      "point_delta": 0.46855961785561817,
+      "bootstrap_mean": 0.4756810499228549,
+      "ci_2_5_percent": -0.2820622665244983,
+      "ci_97_5_percent": 1.2340808518464357,
+      "probability_positive": 0.891
+    },
+    "chrf": {
+      "point_delta": 0.06214418997655713,
+      "bootstrap_mean": 0.07017768663759077,
+      "ci_2_5_percent": -0.433450261681088,
+      "ci_97_5_percent": 0.5435851346624361,
+      "probability_positive": 0.63
+    }
+  }
+}

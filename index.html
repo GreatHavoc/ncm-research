@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small NCM research project</title>
+  <style>
+    :root { color-scheme: dark; --bg: #111315; --panel: #181b1e; --line: #34393e; --text: #e7e9eb; --muted: #a0a7ae; --accent: #8ab4f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, sans-serif; }
+    main { max-width: 1180px; margin: auto; padding: 32px 24px 64px; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    h1 { font-size: 26px; margin: 0 0 6px; font-weight: 600; }
+    h2 { font-size: 18px; margin: 30px 0 12px; font-weight: 600; }
+    p { margin: 8px 0; color: var(--muted); }
+    a { color: var(--accent); }
+    code, pre { font-family: ui-monospace, Consolas, monospace; }
+    pre { background: #0d0f11; border: 1px solid var(--line); padding: 14px; overflow: auto; }
+    .status { border: 1px solid var(--line); padding: 6px 10px; white-space: nowrap; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+    .metric { background: var(--panel); border: 1px solid var(--line); padding: 14px; }
+    .metric span { display: block; color: var(--muted); font-size: 12px; }
+    .metric strong { display: block; margin-top: 5px; font-size: 20px; font-weight: 600; }
+    .panel { background: var(--panel); border: 1px solid var(--line); padding: 18px; margin-top: 18px; }
+    svg { display: block; width: 100%; height: auto; }
+    .svg-title { fill: var(--text); font-size: 15px; font-weight: 600; }
+    .svg-label { fill: var(--text); font-size: 13px; }
+    .svg-small { fill: var(--muted); font-size: 11px; }
+    .box { fill: #202428; stroke: #4a5158; }
+    .code { fill: #262d36; stroke: #5d7391; }
+    .line { stroke: #7f8992; stroke-width: 1.5; fill: none; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 8px; }
+    th { color: var(--muted); font-weight: 500; }
+    details { margin-top: 18px; }
+    summary { cursor: pointer; color: var(--text); }
+    footer { margin-top: 28px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } header { display: block; } .status { display: inline-block; margin-top: 12px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Small Next-Concept Model</h1>
+      <p>Stanford NCM architecture, CPU training on a public-domain character corpus, and GPU fine-tune tests on WMT14.</p>
+    </div>
+    <div class="status" id="status">GPT-level target not met</div>
+  </header>
+
+  <section class="grid" aria-label="Project status">
+    <div class="metric"><span>Phase</span><strong id="phase">General benchmarks</strong></div>
+    <div class="metric"><span>Toy model parameters</span><strong>815,622</strong></div>
+    <div class="metric"><span>Generation levels</span><strong>6</strong></div>
+    <div class="metric"><span>Tests</span><strong>43 passing</strong></div>
+  </section>
+
+  <div class="panel">
+    <p>The pinned Nemotron translation run and both general benchmarks passed their gates: COMET 0.874, MMLU-Pro 80.5%, GSM8K 96.0%. Only the 500-pair blinded human review remains. See <a href="artifacts/gpt-level-acceptance.md">the acceptance criteria</a>.</p>
+  </div>
+
+  <h2>Demo video</h2>
+  <div class="panel">
+    <video controls preload="metadata" poster="artifacts/ncm-demo-poster.png" src="artifacts/ncm-demo.mp4" style="width:100%;display:block"></video>
+    <p>30 seconds: live demo, 11-level decode, and the measured quality gap. Full notes are in <a href="articles/medium-ncm-translation.md">the article draft</a>.</p>
+  </div>
+
+  <h2>Architecture</h2>
+  <div class="panel">
+    <svg viewBox="0 0 1140 430" role="img" aria-label="NCM stage 1 learns a residual code hierarchy. Stage 2 generates each level in parallel from earlier reconstructions.">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7f8992"></path></marker>
+      </defs>
+      <text x="20" y="28" class="svg-title">Stage 1: learn the hierarchy</text>
+      <rect x="20" y="42" width="1100" height="150" rx="4" fill="none" stroke="#34393e"></rect>
+      <rect x="42" y="83" width="112" height="62" class="box"></rect>
+      <text x="98" y="108" text-anchor="middle" class="svg-label">Text</text>
+      <text x="98" y="128" text-anchor="middle" class="svg-small">128 characters</text>
+      <path d="M154 114 H202" class="line" marker-end="url(#arrow)"></path>
+      <rect x="204" y="83" width="126" height="62" class="box"></rect>
+      <text x="267" y="108" text-anchor="middle" class="svg-label">Encoder</text>
+      <text x="267" y="128" text-anchor="middle" class="svg-small">tokens + positions</text>
+      <path d="M330 114 H378" class="line" marker-end="url(#arrow)"></path>
+      <text x="392" y="70" class="svg-small">residual codes, coarse to fine</text>
+      <rect x="392" y="120" width="34" height="20" class="code"></rect><text x="409" y="157" text-anchor="middle" class="svg-small">1</text>
+      <rect x="436" y="111" width="50" height="29" class="code"></rect><text x="461" y="157" text-anchor="middle" class="svg-small">8</text>
+      <rect x="496" y="101" width="70" height="39" class="code"></rect><text x="531" y="157" text-anchor="middle" class="svg-small">24</text>
+      <rect x="576" y="91" width="94" height="49" class="code"></rect><text x="623" y="157" text-anchor="middle" class="svg-small">48</text>
+      <rect x="680" y="81" width="120" height="59" class="code"></rect><text x="740" y="157" text-anchor="middle" class="svg-small">80</text>
+      <rect x="810" y="71" width="150" height="69" class="code"></rect><text x="885" y="157" text-anchor="middle" class="svg-small">128</text>
+      <path d="M960 114 H986" class="line" marker-end="url(#arrow)"></path>
+      <rect x="988" y="83" width="110" height="62" class="box"></rect>
+      <text x="1043" y="108" text-anchor="middle" class="svg-label">Decoder</text>
+      <text x="1043" y="128" text-anchor="middle" class="svg-small">reconstructed text</text>
+
+      <text x="20" y="230" class="svg-title">Stage 2: generate one level per pass</text>
+      <rect x="20" y="244" width="1100" height="164" rx="4" fill="none" stroke="#34393e"></rect>
+      <rect x="42" y="286" width="150" height="70" class="box"></rect>
+      <text x="117" y="312" text-anchor="middle" class="svg-label">Earlier reconstruction</text>
+      <text x="117" y="333" text-anchor="middle" class="svg-small">resized to next level</text>
+      <path d="M192 321 H240" class="line" marker-end="url(#arrow)"></path>
+      <rect x="242" y="278" width="174" height="86" class="box"></rect>
+      <text x="329" y="304" text-anchor="middle" class="svg-label">NCM transformer</text>
+      <text x="329" y="325" text-anchor="middle" class="svg-small">3 blocks, RoPE</text>
+      <text x="329" y="346" text-anchor="middle" class="svg-small">block-diagonal attention</text>
+      <path d="M416 321 H464" class="line" marker-end="url(#arrow)"></path>
+      <text x="478" y="270" class="svg-small">all positions in this level are sampled together</text>
+      <rect x="478" y="326" width="34" height="20" class="code"></rect><text x="495" y="363" text-anchor="middle" class="svg-small">1</text>
+      <rect x="522" y="317" width="50" height="29" class="code"></rect><text x="547" y="363" text-anchor="middle" class="svg-small">8</text>
+      <rect x="582" y="307" width="70" height="39" class="code"></rect><text x="617" y="363" text-anchor="middle" class="svg-small">24</text>
+      <rect x="662" y="297" width="94" height="49" class="code"></rect><text x="709" y="363" text-anchor="middle" class="svg-small">48</text>
+      <rect x="766" y="287" width="120" height="59" class="code"></rect><text x="826" y="363" text-anchor="middle" class="svg-small">80</text>
+      <rect x="896" y="277" width="150" height="69" class="code"></rect><text x="971" y="363" text-anchor="middle" class="svg-small">128</text>
+      <path d="M1046 321 H1072" class="line" marker-end="url(#arrow)"></path>
+      <text x="1080" y="316" class="svg-label">Text</text>
+      <text x="1080" y="337" class="svg-small">after level 6</text>
+    </svg>
+  </div>
+
+  <h2>Verified status</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>Check</th><th>Result</th><th>Evidence</th></tr></thead>
+      <tbody id="results">
+        <tr><td>Unit tests</td><td>43 passing</td><td><code>python -m unittest -v test_ncm.py test_consistency.py test_openrouter.py test_openrouter_general.py test_nim_mmlu_pro.py test_nim_gsm8k.py test_blinded_review.py test_demo_server.py</code></td></tr>
+        <tr><td>Final character reconstruction</td><td>99.974%</td><td><code>artifacts/metrics.json</code></td></tr>
+        <tr><td>Exact sequence reconstruction</td><td>97.852%</td><td><code>artifacts/metrics.json</code></td></tr>
+        <tr><td>Generator code accuracy</td><td>42.07%</td><td><code>artifacts/metrics.json</code></td></tr>
+        <tr><td>Free-generation bigram NLL</td><td>3.047</td><td>Validation: 2.331</td></tr>
+        <tr><td>Checkpoint reload</td><td>Verified</td><td><code>python generate.py --trajectory</code></td></tr>
+        <tr><td>Live translation demo</td><td>Local WMT14 NCM vs hosted Nemotron via NIM, streamed</td><td><code>demo_server.py</code>, <code>demo.html</code></td></tr>
+      </tbody>
+    </table>
+    <p>Free text remains rough. The tokenizer reconstructs well, but coarse-code errors limit generation. Inspect <a href="artifacts/samples.txt">samples.txt</a> for all six decoding levels.</p>
+  </div>
+
+  <h2>Released model output</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th>Check</th><th>Result</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Official generator</td><td>88.61M parameters</td><td><code>vendor/ncm</code></td></tr>
+        <tr><td>Official tokenizer</td><td>36.43M parameters</td><td><code>artifacts/tinystories/tokenizer.pt</code></td></tr>
+        <tr><td>CPU generation</td><td>2.66 seconds for one sample</td><td><code>artifacts/tinystories/sample.json</code></td></tr>
+        <tr><td>GPT-2 reranking</td><td>61 candidates; best complete PPL 10.08</td><td><a href="artifacts/tinystories/best.txt">best.txt</a></td></tr>
+        <tr><td>Story quality review</td><td>About 2.2/5 average</td><td>Eight samples, independent review</td></tr>
+        <tr><td>Prompt preservation</td><td>Partial after replay fix</td><td><code>artifacts/tinystories/prompt-levels3-fixed.json</code></td></tr>
+        <tr><td>LM1B general text</td><td>Median GPT-2 PPL 217.39</td><td><code>artifacts/lm1b/ranked.json</code></td></tr>
+        <tr><td>XSum summarization</td><td>Mean ROUGE-L 0.366 on four articles</td><td><code>artifacts/xsum/evaluation.json</code></td></tr>
+        <tr><td>WMT14 NCM translation</td><td>25.02 BLEU; COMET 0.753</td><td><code>artifacts/wmt14/summary.json</code></td></tr>
+        <tr><td>WMT14 GPU fine-tunes</td><td>v1: 24.47 BLEU, 0.735 COMET; v2: 25.49 BLEU, 0.744 COMET</td><td><code>artifacts/wmt14/finetune-comparison.json</code></td></tr>
+        <tr><td>WMT14 controlled run v3</td><td>No validation gain; original selected</td><td><code>artifacts/wmt14/finetune-v3-result.json</code></td></tr>
+        <tr><td>WMT14 hosted smoke</td><td>5 pairs; 45.52 BLEU; 70.71 chrF</td><td><code>artifacts/wmt14/openrouter-smoke-5.json</code></td></tr>
+        <tr><td>WMT14 NIM smoke</td><td>5 pairs; 38.35 BLEU; 66.01 chrF</td><td><code>artifacts/wmt14/nim-smoke-5.json</code></td></tr>
+        <tr><td>WMT14 NIM final</td><td>34.33 BLEU; 61.20 chrF; COMET 0.866</td><td><code>artifacts/wmt14/nim-final-500.json</code></td></tr>
+        <tr><td>General-instruction smoke</td><td>50/50 final; 45/50 first pass</td><td><code>artifacts/general-eval/nim-final-results-50.json</code></td></tr>
+        <tr><td>GPT-level acceptance criteria</td><td>Translation, MMLU-Pro, GSM8K, and human review gates</td><td><code>artifacts/gpt-level-acceptance.md</code></td></tr>
+        <tr><td>Pinned Nemotron translation</td><td>36.24 BLEU; 62.81 chrF; COMET 0.874; all gates passed</td><td><code>artifacts/wmt14/nemotron-pinned-result.json</code></td></tr>
+        <tr><td>MMLU-Pro</td><td>80.5% on 200 stratified test questions</td><td><code>artifacts/benchmarks/mmlu-pro/nemotron-results.json</code></td></tr>
+        <tr><td>GSM8K</td><td>96.0% on 100 test questions</td><td><code>artifacts/benchmarks/gsm8k/nemotron-results.json</code></td></tr>
+        <tr><td>Blinded translation review</td><td>Pinned Nemotron vs NLLB; human ratings pending</td><td><code>artifacts/wmt14/blinded-review.html</code></td></tr>
+        <tr><td>WMT14 NLLB baseline</td><td>32.48 BLEU; COMET 0.843</td><td><code>artifacts/wmt14/comparison.md</code></td></tr>
+      </tbody>
+    </table>
+    <p>The pooled and pinned translation comparisons are complete, and both general benchmarks passed. The full blinded human translation review is the only open gate.</p>
+  </div>
+
+  <h2>Run locally</h2>
+  <pre>python -m pip install -r requirements.txt
+python demo_server.py --port 8765
+python official_cpu.py --samples 1 --trajectory
+python -m unittest -v test_ncm.py test_consistency.py
+python train.py --tokenizer-steps 1000 --generator-steps 2000 --batch-size 32
+python generate.py --samples 2 --temperature 0.5 --top-k 50 --trajectory</pre>
+
+  <details>
+    <summary>Scope and limits</summary>
+    <p>This is an educational character-level model. It does not reproduce the paper's subword models, H100 latency measurements, conditional tasks, or Sudoku results. It uses fixed area downsampling and linear upsampling, and it predicts all six levels as described in the paper.</p>
+    <p>The output has a fixed length of 128 characters. Samples can contain repeated characters and invalid words.</p>
+  </details>
+
+  <footer>Last modified: 2026-12-22. Sources and implementation notes are in <a href="README.md">README.md</a>.</footer>
+</main>
+</body>
+</html>

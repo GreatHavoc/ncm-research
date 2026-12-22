@@ -1,0 +1,22 @@
+{
+  "sample_count": 500,
+  "resamples": 1000,
+  "seed": 42,
+  "comparison": "NIM final minus NLLB",
+  "metrics": {
+    "bleu": {
+      "point_delta": 1.8518139950785084,
+      "bootstrap_mean": 1.8369359815942796,
+      "ci_2_5_percent": 0.5909050870482773,
+      "ci_97_5_percent": 3.1219491403613553,
+      "probability_positive": 0.997
+    },
+    "chrf": {
+      "point_delta": 2.8865130553957385,
+      "bootstrap_mean": 2.906494248483719,
+      "ci_2_5_percent": 2.110210459254958,
+      "ci_97_5_percent": 3.726416759670343,
+      "probability_positive": 1.0
+    }
+  }
+}

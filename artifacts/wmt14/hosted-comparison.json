@@ -1,0 +1,89 @@
+{
+  "sample_count": 500,
+  "systems": {
+    "original_ncm": {
+      "bleu": 25.021258939070293,
+      "chrf": 53.22281724586517,
+      "comet": 0.7529930225014687,
+      "numeric_consistency": 0.8541666666666666,
+      "per_org_consistency": 0.46865671641791046,
+      "adjacent_duplication_rate": 0.274
+    },
+    "nllb": {
+      "bleu": 32.48046846792401,
+      "chrf": 58.30963856331207,
+      "comet": 0.8425930786132813,
+      "numeric_consistency": 0.9270833333333334,
+      "per_org_consistency": 0.5791044776119403,
+      "adjacent_duplication_rate": 0.01
+    },
+    "nim_final": {
+      "bleu": 34.33228246300252,
+      "chrf": 61.19615161870781,
+      "comet": 0.8660696675181389,
+      "numeric_consistency": 0.9583333333333334,
+      "audited_numeric_consistency": 1.0,
+      "per_org_consistency": 0.591044776119403,
+      "adjacent_duplication_rate": 0.004,
+      "audited_pathological_duplication_rate": 0.0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0,
+      "repaired_samples": 38,
+      "semantic_repaired_samples": 2,
+      "models_used": [
+        "minimaxai/minimax-m3.1-flash",
+        "mistralai/mistral-large-4-1t-a52b",
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "poolside/laguna-xs-2.1"
+      ]
+    }
+  },
+  "nim_minus_nllb_significance": {
+    "sample_count": 500,
+    "resamples": 1000,
+    "seed": 42,
+    "comparison": "NIM final minus NLLB",
+    "metrics": {
+      "bleu": {
+        "point_delta": 1.8518139950785084,
+        "bootstrap_mean": 1.8369359815942796,
+        "ci_2_5_percent": 0.5909050870482773,
+        "ci_97_5_percent": 3.1219491403613553,
+        "probability_positive": 0.997
+      },
+      "chrf": {
+        "point_delta": 2.8865130553957385,
+        "bootstrap_mean": 2.906494248483719,
+        "ci_2_5_percent": 2.110210459254958,
+        "ci_97_5_percent": 3.726416759670343,
+        "probability_positive": 1.0
+      }
+    }
+  },
+  "general_instruction_smoke": {
+    "sample_count": 50,
+    "raw_pass_rate": 0.9,
+    "pass_rate": 1.0,
+    "checker_corrections": [
+      "explain-01",
+      "factual-04",
+      "translation-01"
+    ],
+    "model_repaired_items": [
+      "summary-02",
+      "summary-03"
+    ],
+    "models_used": [
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "poolside/laguna-xs-2.1"
+    ]
+  },
+  "evidence": {
+    "nim_outputs": "artifacts/wmt14/nim-final-500.json",
+    "nim_comet": "artifacts/wmt14/comet-nim-final.json",
+    "nim_consistency": "artifacts/wmt14/consistency-nim-final.json",
+    "nim_audit": "artifacts/wmt14/nim-quality-audit.json",
+    "nim_review": "artifacts/wmt14/nim-quality-review.md",
+    "general_outputs": "artifacts/general-eval/nim-final-results-50.json"
+  }
+}

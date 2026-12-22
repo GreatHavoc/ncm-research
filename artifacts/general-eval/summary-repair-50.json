@@ -1,0 +1,181 @@
+{
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "api_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "models_requested": [
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "minimaxai/minimax-m3.1-flash",
+    "poolside/laguna-xs-2.1",
+    "mistralai/mistral-large-4-1t-a52b"
+  ],
+  "models_used": [
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "poolside/laguna-xs-2.1"
+  ],
+  "rate_limit_fallbacks": [
+    {
+      "attempt": 2,
+      "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "to_model": "minimaxai/minimax-m3.1-flash",
+      "error": "HTTP 429 rate limit; reset timestamp None"
+    },
+    {
+      "attempt": 2,
+      "from_model": "minimaxai/minimax-m3.1-flash",
+      "to_model": "poolside/laguna-xs-2.1",
+      "error": "API request failed: HTTP 422"
+    }
+  ],
+  "sample_count": 2,
+  "pass_rate": 1.0,
+  "sampling": {
+    "temperature": 0.1,
+    "top_p": 0.8,
+    "seed": 42,
+    "reasoning_effort": "low",
+    "max_attempts": 3
+  },
+  "seconds": 11.748071700101718,
+  "retried_items": 1,
+  "prompt_tokens": 154,
+  "completion_tokens": 696,
+  "cost": 0.0,
+  "by_category": {
+    "summarization": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "items": [
+    {
+      "id": "summary-02",
+      "category": "summarization",
+      "prompt": "Summarize in no more than 10 words: The city installed solar panels and a battery system to keep public shelters running during power outages.",
+      "answer": "City uses solar and battery to power shelters during outages.",
+      "passed": true,
+      "detail": "summary length 10, keywords ['solar', 'battery', 'shelters']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "answer": "City installs solar panels, batteries to keep shelters running outages",
+          "passed": false,
+          "detail": "summary length 10, keywords ['solar', 'battery', 'shelters']",
+          "usage": {
+            "prompt_tokens": 68,
+            "completion_tokens": 275,
+            "total_tokens": 343,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 260
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        },
+        {
+          "attempt": 2,
+          "model": "poolside/laguna-xs-2.1",
+          "answer": "City uses solar and battery to power shelters during outages.",
+          "passed": true,
+          "detail": "summary length 10, keywords ['solar', 'battery', 'shelters']",
+          "usage": {
+            "prompt_tokens": 88,
+            "completion_tokens": 600,
+            "total_tokens": 688,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 587
+            },
+            "finish_reason": "stop",
+            "model": "poolside/laguna-xs-2.1",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [
+        {
+          "attempt": 2,
+          "from_model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "to_model": "minimaxai/minimax-m3.1-flash",
+          "error": "HTTP 429 rate limit; reset timestamp None"
+        },
+        {
+          "attempt": 2,
+          "from_model": "minimaxai/minimax-m3.1-flash",
+          "to_model": "poolside/laguna-xs-2.1",
+          "error": "API request failed: HTTP 422"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 600,
+        "total_tokens": 688,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 587
+        },
+        "finish_reason": "stop",
+        "model": "poolside/laguna-xs-2.1",
+        "provider": null
+      },
+      "cost": 0.0
+    },
+    {
+      "id": "summary-03",
+      "category": "summarization",
+      "prompt": "Summarize in no more than 15 words: Health workers began a vaccine campaign after a sudden increase in hospital cases across three districts.",
+      "answer": "Health workers launch vaccine drive after hospital cases surge in three districts.",
+      "passed": true,
+      "detail": "summary length 12, keywords ['vaccine', 'hospital', 'districts']",
+      "attempts": [
+        {
+          "attempt": 1,
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "answer": "Health workers launch vaccine drive after hospital cases surge in three districts.",
+          "passed": true,
+          "detail": "summary length 12, keywords ['vaccine', 'hospital', 'districts']",
+          "usage": {
+            "prompt_tokens": 66,
+            "completion_tokens": 96,
+            "total_tokens": 162,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 81
+            },
+            "finish_reason": "stop",
+            "model": "nvidia/nemotron-3-ultra-550b-a55b",
+            "provider": null
+          },
+          "cost": 0.0
+        }
+      ],
+      "rate_limit_fallbacks": [],
+      "usage": {
+        "prompt_tokens": 66,
+        "completion_tokens": 96,
+        "total_tokens": 162,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 81
+        },
+        "finish_reason": "stop",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "provider": null
+      },
+      "cost": 0.0
+    }
+  ]
+}
