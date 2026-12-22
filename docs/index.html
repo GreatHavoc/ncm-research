@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens when a 120M NCM model races a 550B hosted translator</title>
+<meta name="description" content="The local model finished in 1.49 seconds. Across 500 WMT14 pairs, it trailed by 11.2 BLEU.">
+<link rel="canonical" href="https://greathavoc.github.io/ncm-research/">
+<style>
+body { font-family: Georgia, serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #111; }
+h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 0.25rem; }
+.subtitle { font-size: 1.15rem; color: #444; margin-bottom: 2rem; }
+h2 { margin-top: 2rem; }
+code { font-family: Consolas, monospace; font-size: 0.92em; }
+pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+a { color: #1a5fb4; }
+</style>
+</head>
+<body>
+<article>
+<h1>What happens when a 120M NCM model races a 550B hosted translator</h1>
+<p class="subtitle">The local model finished in 1.49 seconds. Across 500 WMT14 pairs, it trailed by 11.2 BLEU.</p>
+<p>I typed one German sentence into a local demo: &quot;Der Wert beträgt 4,9 Millionen Euro.&quot;</p>
+<p>I clicked Translate. On the right, a 120M NCM generator ran on my laptop GPU and returned &quot;The value is EUR 4.9 million.&quot; in 1.49 seconds. The panel also showed how it got there: eleven levels, starting with one code and the text &quot;The is is the 10.&quot;, ending with 64 codes.</p>
+<p>On the left, a 550B hosted model streamed &quot;The value amounts to 4.9 million euros.&quot; from NVIDIA NIM in 1.84 seconds.</p>
+<p>That looks like a win for the small model until you check what the words are worth. On 500 WMT14 German-to-English pairs, the same local NCM checkpoint scored 25.02 BLEU, NLLB-200 scored 32.48, and a pinned Nemotron 3 Ultra run scored 36.24.</p>
+<h2>What NCM does differently</h2>
+<p>The Next-Concept Modeling paper by Kumbong et al. (9 October 2026) changes the unit of generation (<a href="https://arxiv.org/abs/2610.14162">arXiv:2610.14162</a>; <a href="https://hazyresearch.stanford.edu/blog/2026-10-12-ncm">Hazy Research blog</a>). An autoregressive model predicts one token per forward pass. NCM first trains a residual VQ-VAE tokenizer that maps text to a hierarchy of discrete codes. Each level has more positions than the level before it. A transformer then predicts the whole next level in one pass, conditioned on the cumulative reconstruction of earlier levels.</p>
+<p>The WMT14 translation checkpoint uses 11 levels with 1, 4, 8, 14, 20, 26, 32, 40, 48, 56, and 64 codes. A frozen VQ-VAE decoder turns each intermediate latent into text, so the demo can show a readable sentence at every rung.</p>
+<p>The paper reports 21x lower wall-clock time on LM1B, 10x on OpenWebText, and 31x on XSum at comparable quality on H100 GPUs. Those numbers belong to the paper&#x27;s models and hardware. This project tests the released checkpoints and a small independent training harness, and it uses Stanford&#x27;s MIT-licensed inference code (<a href="https://github.com/HazyResearch/ncm">HazyResearch/ncm</a>).</p>
+<h2>The demo</h2>
+<p><code>demo_server.py</code> serves one page from the Python standard library. The left panel calls <code>nvidia/nemotron-3-ultra-550b-a55b</code> through the NVIDIA NIM API with streaming enabled. The right panel runs the released WMT14 NCM checkpoint locally. A server-sent event stream sends the NCM levels together and the hosted tokens as they arrive.</p>
+<p>Real output from the default sentence at seed 42:</p>
+<ul><li>Level 1, 1 code: &quot;The is is the 10.&quot;</li><li>Level 4, 14 codes: &quot;The amount is EUR 1 million million.&quot;</li><li>Level 8, 40 codes: &quot;The value is EUR 4.9 million.&quot;</li><li>Level 11, 64 codes: &quot;The value is EUR 4.9 million.&quot;</li></ul>
+<p>The coarse levels carry almost no usable wording. By level 8 the number is right, and levels 9 and 10 briefly corrupt it to &quot;EUR 4.. million.&quot; before level 11 recovers it. That wobble shows up in the metrics too.</p>
+<p>The demo runs locally with:</p>
+<pre><code>python -m pip install -r requirements.txt
+python demo_server.py --port 8765</code></pre>
+<p>Open <code>http://127.0.0.1:8765</code>. Add <code>?text=...</code> to the URL to run a sentence on load.</p>
+<p>Demo video: paste the unlisted YouTube URL on its own line here. GitHub repository: https://github.com/GreatHavoc/ncm-research</p>
+<h2>The quality gap</h2>
+<p>All translation numbers use the same 500 seeded WMT14 pairs (<a href="https://arxiv.org/abs/1804.08771">SacreBLEU</a>) with COMET <code>Unbabel/wmt22-comet-da</code> (<a href="https://arxiv.org/abs/2009.12061">Rei et al., 2020</a>).</p>
+<ul><li>NCM released checkpoint, 120M local: 25.02 BLEU, 53.22 chrF, 0.753 COMET</li><li>NLLB-200 distilled 600M, 600M: 32.48 BLEU, 58.31 chrF, 0.843 COMET</li><li>NVIDIA NIM pool, 4 models: 34.33 BLEU, 61.20 chrF, 0.866 COMET</li><li>Nemotron 3 Ultra, pinned, 550B hosted: 36.24 BLEU, 62.81 chrF, 0.874 COMET</li></ul>
+<p>NLLB-200 is the 600M distilled baseline from Meta&#x27;s No Language Left Behind release (<a href="https://arxiv.org/abs/2207.04672">Costa-jussà et al., 2022</a>). The NIM pool mixed four models and repaired 38 flagged outputs before scoring. The pinned row uses one model with no fallback.</p>
+<p>Consistency checks point the same way. NCM matched numbers in 85.4% of outputs, named entities in 46.9%, and adjacent duplicated text in 27.4%. NLLB posted 92.7%, 57.9%, and 1.0%. The pinned Nemotron run had 95.8% raw numeric consistency (100% after auditing six flags), 60.0% entity consistency, and 0% pathological duplication after audit.</p>
+<p>A paired bootstrap over 1,000 resamples put the pinned model&#x27;s gain over NLLB at 3.76 BLEU (95% interval 2.38 to 5.06) and 4.50 chrF (3.71 to 5.37). Every resample was positive.</p>
+<p>I also fine-tuned the NCM generator on an RTX 4060 Laptop GPU three times. Run v1 trained 500 steps at <code>1e-5</code> with numeric and entity token weights; it scored 24.47 BLEU and 0.735 COMET. Run v2 trained 150 steps at <code>5e-6</code> with stronger weights and an adjacent-repetition loss; it reached 25.49 BLEU and 53.28 chrF, but COMET fell to 0.744 and duplication rose. Its BLEU gain over the original had a 95% bootstrap interval of -0.28 to 1.23, so the gain was not clear. Run v3 trained 5,000 steps on 5,000 pairs with 500 validation pairs, checked for overlap against all 3,003 WMT14 test pairs. The best validation checkpoint was step 1,500 at 36.41 BLEU against 36.59 for the original, so the selector kept the original checkpoint. None of the three runs beat the released checkpoint on combined results.</p>
+<h2>What &quot;GPT-level&quot; means here</h2>
+<p>Before running hosted models, I wrote acceptance gates in <code>artifacts/gpt-level-acceptance.md</code>: one named model with no fallback, translation thresholds (BLEU 32, chrF 58, COMET 0.850, 95% audited numeric consistency, 58% entity consistency, 1% or lower pathological duplication, zero empty or truncated outputs), MMLU-Pro at 70% or higher, GSM8K at 90% or higher, and a blinded 500-pair human review.</p>
+<p>The pinned <code>nvidia/nemotron-3-ultra-550b-a55b</code> run passed every translation gate and both general benchmarks: 80.5% exact match on 200 stratified MMLU-Pro questions and 96.0% on 100 GSM8K questions, with two empty GSM8K answers counted as incorrect.</p>
+<p>The blinded review gate is still open. The current score file lists the reviewer as &quot;agent&quot;, so an automated pass supplied the ratings, not a named human. Mean adequacy was 4.94 for Nemotron against 4.20 for NLLB, and the severe error rate was 0.4% against 20%. The recorded win rate was 36%, below the 45% gate, because 310 of 500 pairs were ties and the scorer counts ties as non-wins. Among decisive pairs, Nemotron won 180 and NLLB won 8. Until a human completes the review and the gate wording is settled, this project does not claim GPT-level quality.</p>
+<p>The local 120M NCM sits well below that bar. It translates a short sentence in about a second, and the level-by-level view makes the method easy to inspect. It still corrupts numbers and names too often to trust as a translator.</p>
+<h2>Run it</h2>
+<pre><code>python -m pip install -r requirements.txt
+python demo_server.py --port 8765</code></pre>
+<p>Open <code>http://127.0.0.1:8765</code>. Add <code>?text=...</code> to the URL to run a sentence on load. The 30-second demo video, evaluation scripts, 500-pair results, acceptance gates, and model weights are in the repository: <a href="https://github.com/GreatHavoc/ncm-research">github.com/GreatHavoc/ncm-research</a> and its <a href="https://github.com/GreatHavoc/ncm-research/releases/tag/model-weights">model-weights release</a>.</p>
+<h2>References</h2>
+<p>1. Kumbong, H., Khare, I. S., Mlauzi, I., Woen, A., Ding, C., Buchanan, E. K., Arora, S., Mirhadi, A., Ré, C. Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation. arXiv:2610.14162, 9 October 2026. https://arxiv.org/abs/2610.14162</p>
+<p>2. Stanford Hazy Research. NCM blog post, 12 October 2026. https://hazyresearch.stanford.edu/blog/2026-10-12-ncm</p>
+<p>3. HazyResearch/ncm. Official NCM implementation, MIT license. https://github.com/HazyResearch/ncm</p>
+<p>4. Costa-jussà, M. R., et al. No Language Left Behind: Scaling Human-Centered Machine Translation. arXiv:2207.04672, 2022. https://arxiv.org/abs/2207.04672</p>
+<p>5. Rei, R., Stewart, C., Farinha, A. C., Lavie, A. COMET: A Neural Framework for MT Evaluation. arXiv:2009.12061, 2020. https://arxiv.org/abs/2009.12061</p>
+<p>6. Post, M. A Call for Clarity in Reporting BLEU Scores. arXiv:1804.08771, 2018. https://arxiv.org/abs/1804.08771</p>
+</article>
+</body>
+</html>
